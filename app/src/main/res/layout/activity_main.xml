@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/LoginActivity"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/_608c2e6_7c5e_412e_8ef6_77af79d1d317"
+    android:backgroundTint="#4EFFFFFF"
+    android:backgroundTintMode="screen"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="44dp"
+        android:text="@string/Registrarse"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Space
+        android:id="@+id/space"
+        android:layout_width="230dp"
+        android:layout_height="38dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+    <EditText
+        android:id="@+id/TxtNombre"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FFFFFF"
+        android:ems="10"
+        android:hint="*Nombre"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/space" />
+
+    <EditText
+        android:id="@+id/TxtApellido"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Apellido"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtNombre" />
+
+    <EditText
+        android:id="@+id/TxtDni"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*DNI"
+        android:inputType="number"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtApellido" />
+
+    <EditText
+        android:id="@+id/TxtNombreUsuario"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Nombre de Usuario"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtDni" />
+
+    <EditText
+        android:id="@+id/TxtEmail"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Email"
+        android:inputType="textWebEmailAddress"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtNombreUsuario" />
+
+    <EditText
+        android:id="@+id/TxtContraseña"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Contraseña"
+        android:inputType="textPassword"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtEmail" />
+
+    <EditText
+        android:id="@+id/TxtConfirmarContraseña"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Confirmar contraseña"
+        android:inputType="textPassword"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtContraseña" />
+
+    <Button
+        android:id="@+id/BtnConfirmarRegistro"
+        android:layout_width="301dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="40dp"
+        android:backgroundTint="#2196F3"
+        android:text="Confirmar registro"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.537"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtConfirmarContraseña" />
+
+    <TextView
+        android:id="@+id/BtnLogin"
+        android:layout_width="139dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="112dp"
+        android:clickable="true"
+        android:onClick="LoginStart"
+        android:text="Login"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/BtnConfirmarRegistro"
+        app:layout_constraintVertical_bias="0.677"
+        tools:text="Login" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
