@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">VitaRecord</string>
-    <string name="Registrarse">VitaRecord</string>
-    <string name="Login">VitaRecord</string>
+    <string name="Registrarse">Registrarse</string>
+    <string name="Login">Login</string>
 </resources>
