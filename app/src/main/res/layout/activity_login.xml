@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/LoginActivity"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/_608c2e6_7c5e_412e_8ef6_77af79d1d317"
+    android:backgroundTint="#4FFFFFFF"
+    android:backgroundTintMode="screen"
+    tools:context=".LoginActivity">
+
+    <TextView
+        android:id="@+id/btnLogin"
+        android:layout_width="270dp"
+        android:layout_height="44dp"
+        android:layout_marginTop="224dp"
+        android:clickable="true"
+        android:onClick="LoginStart"
+        android:text="¿Aún no estás registrado?"
+        android:textAlignment="center"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnConfirmarRegistro2"
+        tools:text="¿Aún no estás registrado?" />
+
+    <Button
+        android:id="@+id/btnConfirmarRegistro"
+        android:layout_width="150dp"
+        android:layout_height="49dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="112dp"
+        android:backgroundTint="#2196F3"
+        android:text="Confirmar registro"
+        android:textSize="24sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtContraseña" />
+
+    <Button
+        android:id="@+id/btnConfirmarRegistro2"
+        android:layout_width="150dp"
+        android:layout_height="49dp"
+        android:layout_marginTop="112dp"
+        android:layout_marginEnd="4dp"
+        android:backgroundTint="#2196F3"
+        android:text="Confirmar registro"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.333"
+        app:layout_constraintStart_toEndOf="@+id/btnConfirmarRegistro"
+        app:layout_constraintTop_toBottomOf="@+id/txtContraseña" />
+
+    <EditText
+        android:id="@+id/txtNombreUsuario"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="192dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Nombre de Usuario"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <EditText
+        android:id="@+id/txtContraseña"
+        android:layout_width="312dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Contraseña"
+        android:inputType="textPassword"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNombreUsuario" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="217dp"
+        android:layout_height="64dp"
+        android:layout_marginTop="52dp"
+        android:text="@string/Login"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
