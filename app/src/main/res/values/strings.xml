@@ -2,6 +2,4 @@
     <string name="app_name">VitaRecord</string>
     <string name="Registrarse">Registrarse</string>
     <string name="Login">Login</string>
-    <string name="Actualizacion">VitaRecord</string>
-    <string name="RecuperarPass">Recuperar Contraseña</string>
 </resources>
