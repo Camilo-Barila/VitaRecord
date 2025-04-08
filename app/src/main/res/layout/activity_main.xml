@@ -23,7 +23,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.502"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="@string/Registrarse" />
 
     <Space
         android:id="@+id/space"
@@ -149,10 +150,10 @@
         android:id="@+id/BtnLogin"
         android:layout_width="139dp"
         android:layout_height="48dp"
-        android:layout_marginTop="112dp"
+        android:layout_marginTop="8dp"
         android:clickable="true"
         android:onClick="LoginStart"
-        android:text="Login"
+        android:text="@string/Login"
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
@@ -163,6 +164,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/BtnConfirmarRegistro"
         app:layout_constraintVertical_bias="0.677"
-        tools:text="Login" />
+        tools:text="@string/Login" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
