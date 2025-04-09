@@ -19,7 +19,7 @@ class LoginActivity : AppCompatActivity() {
             insets
         }
         }
-    fun LoginStart(view: View) {
+    fun LoginStart(_view: View) {
         val intent = Intent(this, ActualizacionActivity::class.java)
         startActivity(intent)
     }
