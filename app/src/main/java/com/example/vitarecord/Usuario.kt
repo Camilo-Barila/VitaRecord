@@ -1,11 +1,11 @@
 package com.example.vitarecord
 
 data class Usuario(
-    val nombre: String,
-    val apellido: String,
-    val email: String,
-    val dni: String,
-    val clave: String,
-    val rol: String,
-    val estado: String
+    val _id: String?,  // lo genera MongoDB
+    val Nombre_usuario: String,
+    val Email: String,
+    val Password: String,
+    val Activo: Boolean,
+    val id_persona: String
 )
+
