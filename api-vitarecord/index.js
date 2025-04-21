@@ -36,7 +36,7 @@ app.post('/recuperar-password', async (req, res) => {
       return res.status(404).json({ mensaje: 'Usuario no encontrado con los datos proporcionados' });
     }
 
-    // Por ahora, solo devolvemos los datos del usuario para probar (⚠️ sin mostrar la contraseña real en producción)
+    // Por ahora, solo devolvemos los datos del usuario para probar che
     res.json({
       mensaje: 'Usuario encontrado',
       usuario: {
