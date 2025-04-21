@@ -3,26 +3,22 @@ package com.example.vitarecord
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.vitarecord.ApiClient
+import com.example.vitarecord.RegistroRequest
+import com.example.vitarecord.RegistroResponse
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class ActualizacionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_actualizacion)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
-
         // Enlazar el botón de registro con la función
         val btnRegistrar = findViewById<Button>(R.id.btnConfirmarRegistro3) // Usa el ID del botón que
         // tienes en el XML
@@ -41,12 +37,13 @@ class ActualizacionActivity : AppCompatActivity() {
         val clave = findViewById<EditText>(R.id.txtContraseña2).text.toString()
 
         val registroRequest = RegistroRequest(
-            nombre = nombre,
-            apellido = apellido,
-            dni = dni,
-            nombre_usuario = usuario,
-            email = email,
-            password = clave )
+            Nombres = nombre,
+            Apellido = apellido,
+            Dni = dni,
+            Nombre_usuario = usuario,
+            Email = email,
+            Password = clave
+        )
 
         ApiClient.retrofit.registrarUsuario(registroRequest).enqueue(object : Callback<RegistroResponse> {
             override fun onResponse(call: Call<RegistroResponse>, response: Response<RegistroResponse>) {
