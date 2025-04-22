@@ -1,20 +1,61 @@
 package com.example.vitarecord
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
+
 
 class RecuperarPassActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_recuperar_pass)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        val txtNombre = findViewById<EditText>(R.id.txtNombreUsuario3)
+        val txtDni = findViewById<EditText>(R.id.txtDni2)
+        val txtEmail = findViewById<EditText>(R.id.txtEmail2)
+        val btnRecuperar = findViewById<Button>(R.id.btnRecuperar)
+        val txtResultado = findViewById<TextView>(R.id.txtResultado)
+
+        btnRecuperar.setOnClickListener {
+            val nombre = txtNombre.text.toString()
+            val dni = txtDni.text.toString()
+            val email = txtEmail.text.toString()
+
+            val datos = mapOf(
+                "nombre" to nombre,
+                "dni" to dni,
+                "email" to email
+            )
+
+            val llamada = ApiConfiguracion.getApiService().recuperarPassword(datos)
+
+            llamada.enqueue(object : Callback<RespuestaRecuperacion> {
+                override fun onResponse(
+                    call: Call<RespuestaRecuperacion>,
+                    response: Response<RespuestaRecuperacion>
+                ) {
+                    if (response.isSuccessful) {
+                        val respuesta = response.body()
+                        txtResultado.text = "Usuario: ${respuesta?.usuario?.nombre}\nClave: ${respuesta?.usuario?.clave}"
+                    } else {
+                        txtResultado.text = "No se encontró el usuario."
+                    }
+                }
+
+                override fun onFailure(call: Call<RespuestaRecuperacion>, t: Throwable) {
+                    txtResultado.text = "Error al conectar con la API"
+                }
+            })
+
+
         }
     }
 }
+
