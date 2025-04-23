@@ -8,4 +8,3 @@ data class Usuario(
     val Activo: Boolean,
     val id_persona: String
 )
-
