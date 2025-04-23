@@ -43,7 +43,7 @@ class RecuperarPassActivity : AppCompatActivity() {
                 ) {
                     if (response.isSuccessful) {
                         val respuesta = response.body()
-                        txtResultado.text = "Usuario: ${respuesta?.usuario?.nombre}\nClave: ${respuesta?.usuario?.clave}"
+                        txtResultado.text = "Usuario: ${respuesta?.usuario?.Nombre_usuario}\nClave: ${respuesta?.usuario?.Password}"
                     } else {
                         txtResultado.text = "No se encontró el usuario."
                     }
