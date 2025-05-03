@@ -3,11 +3,12 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 
 const Usuario = require('./models/Usuarios');
+const Persona = require('./models/Persona');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log(' Conectado a MongoDB Atlas'))
   .catch(err => console.error('Error de conexión:', err));
@@ -18,10 +19,74 @@ app.get('/', (req, res) => {
 
 app.get('/usuarios', async (req, res) => {
   try {
-    const usuarios = await Usuario.find();
+    const usuarios = await Usuario.find().populate('id_persona');
+    console.log('Usuarios encontrados:', usuarios);
     res.json(usuarios);
   } catch (err) {
     res.status(500).json({ mensaje: 'Error al obtener usuarios', error: err });
+  }
+});
+
+// Registro
+
+app.post('/registrarse', async (req, res) => {
+  const { Apellido, Nombres, Dni, Nombre_usuario, Email, Password } = req.body;
+
+  if (!Apellido || !Nombres || !Dni || !Nombre_usuario || !Email || !Password) {
+    return res.status(400).json({ mensaje: 'Faltan datos para el registro' });
+  }
+
+  try {
+    // Creamos primero la persona
+    const persona = new Persona({
+      Apellido,
+      Nombres,
+      Dni
+    });
+
+    const personaGuardada = await persona.save();
+
+    // Luego el usuario, con referencia al ID de persona
+    const usuario = new Usuario({
+      id_persona: personaGuardada._id,
+      Nombre_usuario,
+      Email,
+      Password,
+      Activo: true
+    });
+
+    const usuarioGuardado = await usuario.save();
+
+    res.status(201).json({
+      mensaje: 'Registro exitoso',
+      persona: personaGuardada,
+      usuario: usuarioGuardado
+    });
+
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al registrar', error: err });
+  }
+});
+
+//login
+
+app.post('/login', async (req, res) => {
+  const { Nombre_usuario, Password } = req.body;
+
+  if (!Nombre_usuario || !Password) {
+    return res.status(400).json({ message: 'Faltan datos' });
+  }
+
+  try {
+    const usuario = await Usuario.findOne({ Nombre_usuario, Password }).populate('id_persona');
+
+    if (!usuario) {
+      return res.status(401).json({ message: 'Credenciales incorrectas' });
+    }
+
+    res.status(200).json({ message: 'Login exitoso' });
+  } catch (error) {
+    res.status(500).json({ message: 'Error del servidor', error });
   }
 });
 
@@ -36,7 +101,7 @@ app.post('/recuperar-password', async (req, res) => {
       return res.status(404).json({ mensaje: 'Usuario no encontrado con los datos proporcionados' });
     }
 
-    // Por ahora, solo devolvemos los datos del usuario para probar che
+    // Por ahora, solo devolvemos los datos del usuario para probar
     res.json({
       mensaje: 'Usuario encontrado',
       usuario: {
