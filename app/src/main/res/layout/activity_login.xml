@@ -11,12 +11,12 @@
     tools:context=".LoginActivity">
 
     <TextView
-        android:id="@+id/btnLogin"
+        android:id="@+id/btnIrARegistro"
         android:layout_width="270dp"
         android:layout_height="44dp"
         android:layout_marginTop="280dp"
         android:clickable="true"
-        android:onClick="LoginStart"
+        android:onClick="IrARegistro"
         android:text="¿Aún no estás registrado?"
         android:textAlignment="center"
         android:textColor="#FFFFFF"
