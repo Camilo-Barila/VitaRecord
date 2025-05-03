@@ -13,8 +13,12 @@ interface ApiService {
     @POST("/recuperar-password")
     fun recuperarPassword(@Body datos: Map<String, String>): Call<RespuestaRecuperacion>
 
-
     // Registrar un nuevo usuario (usando RegistroRequest)
-    @POST("/usuarios")
-    fun registrarUsuario(@Body nuevoUsuario: RegistroRequest): Call<RegistroResponse>
+    @POST("registrarse")
+    fun registrarUsuario(@Body request: RegistroRequest): Call<RegistroResponse>
+
+
+    //login
+    @POST("login")
+    fun loginUsuario(@Body request: LoginRequest): Call<LoginResponse>
 }
