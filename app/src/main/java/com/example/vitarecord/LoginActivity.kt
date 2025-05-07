@@ -12,6 +12,7 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class LoginActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
@@ -43,9 +44,12 @@ class LoginActivity : AppCompatActivity() {
 
         ApiClient.retrofit.loginUsuario(loginRequest).enqueue(object : Callback<LoginResponse> {
             override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
-                if (response.isSuccessful) {
+                if (response.isSuccessful && response.body() != null) {
+                    val loginResponse=response.body()!!
+                    val Id = loginResponse.Id
                     Toast.makeText(this@LoginActivity, "Login exitoso", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this@LoginActivity, escritorio::class.java)
+                    intent.putExtra("ID", Id)
                     startActivity(intent)
                     finish()
 
