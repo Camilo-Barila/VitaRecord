@@ -53,6 +53,23 @@
         app:layout_constraintStart_toEndOf="@+id/btnConfirmarRegistro"
         app:layout_constraintTop_toBottomOf="@+id/txtContraseña" />
 
+    <TextView
+        android:id="@+id/textOlvidaste"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="#FFFFFFFF"
+        android:clickable="true"
+        android:text="¿Olvidaste tu contraseña?"
+        android:textColor="#34495e"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnConfirmarRegistro2" />
+
+
     <EditText
         android:id="@+id/txtNombreUsuario"
         android:layout_width="312dp"
