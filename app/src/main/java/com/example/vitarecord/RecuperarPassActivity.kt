@@ -1,6 +1,8 @@
 package com.example.vitarecord
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -56,6 +58,11 @@ class RecuperarPassActivity : AppCompatActivity() {
 
 
         }
+    }
+
+    fun LoginStart(view: View) {
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
     }
 }
 
