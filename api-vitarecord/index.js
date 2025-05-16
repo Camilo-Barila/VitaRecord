@@ -90,31 +90,36 @@ app.post('/login', async (req, res) => {
   }
 });
 
-// Nueva ruta para recuperar contraseña
 app.post('/recuperar-password', async (req, res) => {
-  const { nombre, dni, email } = req.body;
+  const { Nombre_usuario, Dni, Email } = req.body;
+
+  if (!Nombre_usuario || !Dni || !Email) {
+    return res.status(400).json({ mensaje: 'Faltan datos para la recuperación' });
+  }
 
   try {
-    const usuario = await Usuario.findOne({ nombre, dni, email });
+    const usuario = await Usuario.findOne({ Nombre_usuario, Email }).populate('id_persona');
 
     if (!usuario) {
-      return res.status(404).json({ mensaje: 'Usuario no encontrado con los datos proporcionados' });
+      return res.status(404).json({ mensaje: 'Usuario no encontrado con esos datos' });
     }
 
-    // Por ahora, solo devolvemos los datos del usuario para probar
-    res.json({
-      mensaje: 'Usuario encontrado',
-      usuario: {
-        nombre: usuario.nombre,
-        email: usuario.email,
-        clave: usuario.clave  // ⚠️ solo para pruebas, en producción no se debe enviar nunca así
-      }
-    });
+    if (usuario.id_persona.Dni !== Dni) {
+      return res.status(404).json({ mensaje: 'DNI incorrecto para el usuario indicado' });
+    }
 
+    res.status(200).json({
+      mensaje: 'Usuario encontrado',
+      password: usuario.Password
+    });
   } catch (err) {
-    res.status(500).json({ mensaje: 'Error al buscar usuario', error: err });
+    console.error('Error en recuperación:', err);
+    res.status(500).json({ mensaje: 'Error del servidor', error: err });
   }
 });
+
+
+
 
 app.listen(PORT, () => {
   console.log(`🌐 Servidor corriendo en el puerto ${PORT}`);
