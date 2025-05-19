@@ -62,7 +62,7 @@ class RecuperarPassActivity : AppCompatActivity() {
                 ) {
                     if (response.isSuccessful && response.body() != null) {
                         val respuesta = response.body()!!
-                        val mensaje = "Usuario encontrado. Contraseña: ${respuesta.password}"
+                        val mensaje = "Usuario verificado. La contraseña fue enviada al correo ingresado."
 
                         txtResultado.text = mensaje
                         txtResultado.setTextColor(Color.WHITE) // Blanco bien visible

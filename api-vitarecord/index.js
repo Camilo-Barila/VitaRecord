@@ -91,6 +91,7 @@ app.post('/login', async (req, res) => {
 });
 
 app.post('/recuperar-password', async (req, res) => {
+  const nodemailer = require('nodemailer');
   const { Nombre_usuario, Dni, Email } = req.body;
 
   if (!Nombre_usuario || !Dni || !Email) {
@@ -108,10 +109,41 @@ app.post('/recuperar-password', async (req, res) => {
       return res.status(404).json({ mensaje: 'DNI incorrecto para el usuario indicado' });
     }
 
-    res.status(200).json({
-      mensaje: 'Usuario encontrado',
-      password: usuario.Password
-    });
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: 'vitarecordsalud@gmail.com',
+            pass: 'uaxo cpxf qaer bkej'
+          }
+        });
+
+        const mailOptions = {
+          from: 'vitarecordsalud@gmail.com',
+          to: Email,
+          subject: 'Recuperación de contraseña - VitaRecord',
+          html: `
+            <div style="font-family: Arial, sans-serif; color: #333;">
+              <h2 style="color: #007BFF;">VitaRecord - Recuperación de contraseña</h2>
+              <p>Hola <strong>${Nombre_usuario}</strong>,</p>
+              <p>Recibimos una solicitud para recuperar la contraseña de tu cuenta.</p>
+              <p><strong>Tu contraseña actual es:</strong> <code style="background-color:#f2f2f2;padding:4px;">${usuario.Password}</code></p>
+              <p style="color: red;"><strong>No compartas esta información con nadie.</strong></p>
+              <hr>
+              <p style="font-size: 0.9em;">
+                VitaRecord - Tu salud, organizada.<br>
+                Este correo fue generado automáticamente. Por favor, no respondas.
+              </p>
+            </div>
+          `
+        };
+
+
+        await transporter.sendMail(mailOptions);
+          res.status(200).json({
+          mensaje: 'La contraseña fue enviada al correo electrónico registrado.',
+          enviado: true
+        });
+
   } catch (err) {
     console.error('Error en recuperación:', err);
     res.status(500).json({ mensaje: 'Error del servidor', error: err });
