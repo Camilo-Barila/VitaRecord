@@ -18,9 +18,11 @@ class escritorio : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val idUsuario = intent.getStringExtra("ID")   // <--- AGREGÁ ESTO
         val imageButton = findViewById<ImageButton>(R.id.imageButton2)
         imageButton.setOnClickListener {
             val intent = Intent(this, ActualizacionActivity::class.java)
+            intent.putExtra("usuarioId", idUsuario)   // <--- Y ESTO (para que el ID llegue)
             startActivity(intent)
         }
     }

@@ -4,6 +4,8 @@ import retrofit2.Call
 import retrofit2.http.GET
 import retrofit2.http.Body
 import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.PUT
 
 
 interface ApiService {
@@ -21,4 +23,11 @@ interface ApiService {
     //login
     @POST("login")
     fun loginUsuario(@Body request: LoginRequest): Call<LoginResponse>
+
+    @PUT("/usuarios/{id}")
+    fun modificarUsuario(@Path("id") usuarioId: String, @Body request: RegistroRequest): Call<RegistroResponse>
+
+    @GET("/usuarios/{id}")
+    fun obtenerUsuarioPorId(@Path("id") usuarioId: String): Call<Usuario>
+
 }
