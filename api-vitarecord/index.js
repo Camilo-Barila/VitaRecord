@@ -90,31 +90,68 @@ app.post('/login', async (req, res) => {
   }
 });
 
-// Nueva ruta para recuperar contraseña
 app.post('/recuperar-password', async (req, res) => {
-  const { nombre, dni, email } = req.body;
+  const nodemailer = require('nodemailer');
+  const { Nombre_usuario, Dni, Email } = req.body;
+
+  if (!Nombre_usuario || !Dni || !Email) {
+    return res.status(400).json({ mensaje: 'Faltan datos para la recuperación' });
+  }
 
   try {
-    const usuario = await Usuario.findOne({ nombre, dni, email });
+    const usuario = await Usuario.findOne({ Nombre_usuario, Email }).populate('id_persona');
 
     if (!usuario) {
-      return res.status(404).json({ mensaje: 'Usuario no encontrado con los datos proporcionados' });
+      return res.status(404).json({ mensaje: 'Usuario no encontrado con esos datos' });
     }
 
-    // Por ahora, solo devolvemos los datos del usuario para probar
-    res.json({
-      mensaje: 'Usuario encontrado',
-      usuario: {
-        nombre: usuario.nombre,
-        email: usuario.email,
-        clave: usuario.clave  // ⚠️ solo para pruebas, en producción no se debe enviar nunca así
-      }
-    });
+    if (usuario.id_persona.Dni !== Dni) {
+      return res.status(404).json({ mensaje: 'DNI incorrecto para el usuario indicado' });
+    }
+
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: 'vitarecordsalud@gmail.com',
+            pass: 'uaxo cpxf qaer bkej'
+          }
+        });
+
+        const mailOptions = {
+          from: 'vitarecordsalud@gmail.com',
+          to: Email,
+          subject: 'Recuperación de contraseña - VitaRecord',
+          html: `
+            <div style="font-family: Arial, sans-serif; color: #333;">
+              <h2 style="color: #007BFF;">VitaRecord - Recuperación de contraseña</h2>
+              <p>Hola <strong>${Nombre_usuario}</strong>,</p>
+              <p>Recibimos una solicitud para recuperar la contraseña de tu cuenta.</p>
+              <p><strong>Tu contraseña actual es:</strong> <code style="background-color:#f2f2f2;padding:4px;">${usuario.Password}</code></p>
+              <p style="color: red;"><strong>No compartas esta información con nadie.</strong></p>
+              <hr>
+              <p style="font-size: 0.9em;">
+                VitaRecord - Tu salud, organizada.<br>
+                Este correo fue generado automáticamente. Por favor, no respondas.
+              </p>
+            </div>
+          `
+        };
+
+
+        await transporter.sendMail(mailOptions);
+          res.status(200).json({
+          mensaje: 'La contraseña fue enviada al correo electrónico registrado.',
+          enviado: true
+        });
 
   } catch (err) {
-    res.status(500).json({ mensaje: 'Error al buscar usuario', error: err });
+    console.error('Error en recuperación:', err);
+    res.status(500).json({ mensaje: 'Error del servidor', error: err });
   }
 });
+
+
+
 
 app.listen(PORT, () => {
   console.log(`🌐 Servidor corriendo en el puerto ${PORT}`);

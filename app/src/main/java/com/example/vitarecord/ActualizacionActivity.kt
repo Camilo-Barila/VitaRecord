@@ -36,6 +36,38 @@ class ActualizacionActivity : AppCompatActivity() {
         val usuario = findViewById<EditText>(R.id.txtNombreUsuario2).text.toString()
         val clave = findViewById<EditText>(R.id.txtContraseña2).text.toString()
 
+        //validaciones
+        if (nombre.isEmpty() || apellido.isEmpty() || dni.isEmpty() || email.isEmpty() || usuario.isEmpty() || clave.isEmpty()) {
+            Toast.makeText(this, "carga todos los campos, porfa", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!nombre.matches(Regex("^[a-zA-ZáñÑ\\s]{2,}$"))) {
+            Toast.makeText(this, "Nombre inválido. Solo letras y mínimo 2 caracteres", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!apellido.matches(Regex("^[a-zA-ZáñÑ\\s]{2,}$"))) {
+            Toast.makeText(this, "Apellido inválido. Solo letras y mínimo 2 caracteres", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!dni.matches(Regex("\\d{7,8}"))) {
+            Toast.makeText(this, "DNI inválido. Debe tener 7 o 8 caracters", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            Toast.makeText(this, "Email inválido", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        if (clave.length < 4) {
+            Toast.makeText(this, "La contraseña debe tener al menos 4 caracteres", Toast.LENGTH_SHORT).show()
+            return
+        }
+        //fin validaciones
+
         val registroRequest = RegistroRequest(
             Nombres = nombre,
             Apellido = apellido,
@@ -64,7 +96,7 @@ class ActualizacionActivity : AppCompatActivity() {
     }
 
     // Si necesitas redirigir al Login
-    fun LoginStart(_view: View) {
+    fun LoginStart(view: View) {
         val intent = Intent(this, LoginActivity::class.java)
         startActivity(intent)
     }
