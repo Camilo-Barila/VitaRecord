@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/_608c2e6_7c5e_412e_8ef6_77af79d1d317"
+    android:backgroundTint="#4FFFFFFF"
+    android:backgroundTintMode="screen"
+    tools:context=".Profesional">
+
+    <EditText
+        android:id="@+id/TxtNombreProfesional"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="28dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Nombre"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView6" />
+
+    <EditText
+        android:id="@+id/TxtApellidoProfesional"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Apellido"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtNombreProfesional" />
+
+    <EditText
+        android:id="@+id/TxtDomicilioProfesional"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="*Domicilio"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/SpiEspecialidad" />
+
+    <EditText
+        android:id="@+id/TxtTelFijoProf"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="4dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="Telefono Fijo"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/SpiLocalidad" />
+
+    <EditText
+        android:id="@+id/TxtTelCelProf"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="Telefono Celular"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtTelFijoProf" />
+
+    <EditText
+        android:id="@+id/TxtMatriculaNac"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="Matricula Nacional"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtTelCelProf" />
+
+    <EditText
+        android:id="@+id/TxtMatriculaProv"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:hint="Matricula Provincial"
+        android:inputType="text"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtMatriculaNac" />
+
+    <TextView
+        android:id="@+id/textView6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Profesional"
+        android:textColor="@color/white"
+        android:textColorLink="@color/white"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Spinner
+        android:id="@+id/SpiEspecialidad"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="4dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        android:backgroundTintMode="add"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtApellidoProfesional"
+        tools:listitem="Especialidad" />
+
+    <Spinner
+        android:id="@+id/SpiProvincia"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtDomicilioProfesional"
+        tools:listitem="Provincia" />
+
+    <Spinner
+        android:id="@+id/SpiLocalidad"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="4dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/SpiProvincia"
+        tools:listitem="Localidad" />
+
+    <Spinner
+        android:id="@+id/SpiHorarios"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtMatriculaProv"
+        tools:listitem="Horarios de atención" />
+
+    <EditText
+        android:id="@+id/TxtObservacionesProfesional"
+        android:layout_width="312dp"
+        android:layout_height="96dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        android:ems="10"
+        android:gravity="start|top"
+        android:hint="Observaciones"
+        android:inputType="textMultiLine"
+        tools:layout_editor_absoluteX="49dp"
+        tools:layout_editor_absoluteY="488dp" />
+
+    <ImageButton
+        android:id="@+id/BtnGuardar"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="16dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintEnd_toStartOf="@+id/BtnCancel"
+        app:layout_constraintHorizontal_bias="0.18"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtObservacionesProfesional"
+        app:srcCompat="@drawable/check_mark" />
+
+    <ImageButton
+        android:id="@+id/BtnCancel"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="48dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtObservacionesProfesional"
+        app:srcCompat="@drawable/resource_return" />
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="* Datos Obligatorios"
+        android:textColor="@color/white"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/BtnGuardar" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
