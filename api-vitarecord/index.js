@@ -5,7 +5,7 @@ require('dotenv').config();
 const Usuario = require('./models/Usuarios');
 const Persona = require('./models/Persona');
 
-const app = express();
+const app = express(); // 👈 PRIMERO declarás app
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
@@ -28,7 +28,6 @@ app.get('/usuarios', async (req, res) => {
 });
 
 // Registro
-
 app.post('/registrarse', async (req, res) => {
   const { Apellido, Nombres, Dni, Nombre_usuario, Email, Password } = req.body;
 
@@ -68,8 +67,7 @@ app.post('/registrarse', async (req, res) => {
   }
 });
 
-//login
-
+// login
 app.post('/login', async (req, res) => {
   const { Nombre_usuario, Password } = req.body;
 
@@ -84,12 +82,13 @@ app.post('/login', async (req, res) => {
       return res.status(401).json({ message: 'Credenciales incorrectas' });
     }
 
-    res.status(200).json({ message: 'Login exitoso' });
+    res.status(200).json({ message: 'Login exitoso', Id: usuario._id }); // devuelvo el Id del usuario
   } catch (error) {
     res.status(500).json({ message: 'Error del servidor', error });
   }
 });
 
+// Recuperar contraseña
 app.post('/recuperar-password', async (req, res) => {
   const nodemailer = require('nodemailer');
   const { Nombre_usuario, Dni, Email } = req.body;
@@ -109,40 +108,39 @@ app.post('/recuperar-password', async (req, res) => {
       return res.status(404).json({ mensaje: 'DNI incorrecto para el usuario indicado' });
     }
 
-        const transporter = nodemailer.createTransport({
-          service: 'gmail',
-          auth: {
-            user: 'vitarecordsalud@gmail.com',
-            pass: 'uaxo cpxf qaer bkej'
-          }
-        });
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: 'vitarecordsalud@gmail.com',
+        pass: 'uaxo cpxf qaer bkej'
+      }
+    });
 
-        const mailOptions = {
-          from: 'vitarecordsalud@gmail.com',
-          to: Email,
-          subject: 'Recuperación de contraseña - VitaRecord',
-          html: `
-            <div style="font-family: Arial, sans-serif; color: #333;">
-              <h2 style="color: #007BFF;">VitaRecord - Recuperación de contraseña</h2>
-              <p>Hola <strong>${Nombre_usuario}</strong>,</p>
-              <p>Recibimos una solicitud para recuperar la contraseña de tu cuenta.</p>
-              <p><strong>Tu contraseña actual es:</strong> <code style="background-color:#f2f2f2;padding:4px;">${usuario.Password}</code></p>
-              <p style="color: red;"><strong>No compartas esta información con nadie.</strong></p>
-              <hr>
-              <p style="font-size: 0.9em;">
-                VitaRecord - Tu salud, organizada.<br>
-                Este correo fue generado automáticamente. Por favor, no respondas.
-              </p>
-            </div>
-          `
-        };
+    const mailOptions = {
+      from: 'vitarecordsalud@gmail.com',
+      to: Email,
+      subject: 'Recuperación de contraseña - VitaRecord',
+      html: `
+        <div style="font-family: Arial, sans-serif; color: #333;">
+          <h2 style="color: #007BFF;">VitaRecord - Recuperación de contraseña</h2>
+          <p>Hola <strong>${Nombre_usuario}</strong>,</p>
+          <p>Recibimos una solicitud para recuperar la contraseña de tu cuenta.</p>
+          <p><strong>Tu contraseña actual es:</strong> <code style="background-color:#f2f2f2;padding:4px;">${usuario.Password}</code></p>
+          <p style="color: red;"><strong>No compartas esta información con nadie.</strong></p>
+          <hr>
+          <p style="font-size: 0.9em;">
+            VitaRecord - Tu salud, organizada.<br>
+            Este correo fue generado automáticamente. Por favor, no respondas.
+          </p>
+        </div>
+      `
+    };
 
-
-        await transporter.sendMail(mailOptions);
-          res.status(200).json({
-          mensaje: 'La contraseña fue enviada al correo electrónico registrado.',
-          enviado: true
-        });
+    await transporter.sendMail(mailOptions);
+    res.status(200).json({
+      mensaje: 'La contraseña fue enviada al correo electrónico registrado.',
+      enviado: true
+    });
 
   } catch (err) {
     console.error('Error en recuperación:', err);
@@ -150,8 +148,48 @@ app.post('/recuperar-password', async (req, res) => {
   }
 });
 
+// Obtener usuario por ID
+app.get('/usuarios/:id', async (req, res) => {
+  try {
+    const usuario = await Usuario.findById(req.params.id).populate('id_persona');
+    if (!usuario) {
+      return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+    }
+    res.json(usuario);
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al obtener usuario', error: err });
+  }
+});
 
+// Modificar usuario
+app.put('/usuarios/:id', async (req, res) => {
+  try {
+    const { Apellido, Nombres, Dni, Nombre_usuario, Email, Password } = req.body;
+    const usuario = await Usuario.findById(req.params.id);
+    if (!usuario) {
+      return res.status(404).json({ mensaje: 'Usuario no encontrado' });
+    }
+    usuario.Nombre_usuario = Nombre_usuario;
+    usuario.Email = Email;
+    usuario.Password = Password;
 
+    // Actualiza Persona asociada si existe
+    if (usuario.id_persona) {
+      const persona = await Persona.findById(usuario.id_persona);
+      if (persona) {
+        persona.Apellido = Apellido;
+        persona.Nombres = Nombres;
+        persona.Dni = Dni;
+        await persona.save();
+      }
+    }
+
+    await usuario.save();
+    res.json({ mensaje: 'Usuario actualizado correctamente' });
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al actualizar usuario', error: err });
+  }
+});
 
 app.listen(PORT, () => {
   console.log(`🌐 Servidor corriendo en el puerto ${PORT}`);
