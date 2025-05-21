@@ -6,5 +6,5 @@ data class Usuario(
     val Email: String,
     val Password: String,
     val Activo: Boolean,
-    val id_persona: String
+    val id_persona: Persona
 )
