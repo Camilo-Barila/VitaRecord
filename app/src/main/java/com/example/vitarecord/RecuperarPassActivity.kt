@@ -61,7 +61,7 @@ class RecuperarPassActivity : AppCompatActivity() {
                     response: Response<RespuestaRecuperacion>
                 ) {
                     if (response.isSuccessful && response.body() != null) {
-                        val respuesta = response.body()!!
+
                         val mensaje = "Usuario verificado. La contraseña fue enviada al correo ingresado."
 
                         txtResultado.text = mensaje
