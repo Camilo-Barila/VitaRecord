@@ -52,7 +52,7 @@ class RecuperarPassActivity : AppCompatActivity() {
                 "Email" to email
             )
 
-            val llamada = ApiClient.retrofit.recuperarPassword(datos)
+            val llamada = ApiClient.retrofit.recuperarPassword(datos) //llamo a la API
 
 
             llamada.enqueue(object : Callback<RespuestaRecuperacion> {

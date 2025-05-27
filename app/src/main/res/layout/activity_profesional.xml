@@ -185,8 +185,11 @@
         android:gravity="start|top"
         android:hint="Observaciones"
         android:inputType="textMultiLine"
-        tools:layout_editor_absoluteX="49dp"
-        tools:layout_editor_absoluteY="488dp" />
+        android:textSize="12sp"
+        app:layout_constraintTop_toBottomOf="@+id/SpiHorarios"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5" />
 
     <ImageButton
         android:id="@+id/BtnGuardar"

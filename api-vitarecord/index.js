@@ -91,7 +91,7 @@ app.post('/login', async (req, res) => {
 // Recuperar contraseña
 app.post('/recuperar-password', async (req, res) => {
   const nodemailer = require('nodemailer');
-  const { Nombre_usuario, Dni, Email } = req.body;
+  const { Nombre_usuario, Dni, Email } = req.body; //formulario
 
   if (!Nombre_usuario || !Dni || !Email) {
     return res.status(400).json({ mensaje: 'Faltan datos para la recuperación' });
@@ -108,7 +108,7 @@ app.post('/recuperar-password', async (req, res) => {
       return res.status(404).json({ mensaje: 'DNI incorrecto para el usuario indicado' });
     }
 
-    const transporter = nodemailer.createTransport({
+    const transporter = nodemailer.createTransport({ //preparar el correo
       service: 'gmail',
       auth: {
         user: 'vitarecordsalud@gmail.com',

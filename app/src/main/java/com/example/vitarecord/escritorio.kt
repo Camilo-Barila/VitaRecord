@@ -3,6 +3,7 @@ package com.example.vitarecord
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -23,6 +24,11 @@ class escritorio : AppCompatActivity() {
         imageButton.setOnClickListener {
             val intent = Intent(this, ActualizacionActivity::class.java)
             intent.putExtra("usuarioId", idUsuario)   // <--- Y ESTO (para que el ID llegue)
+            startActivity(intent)
+        }
+        val btnProfesional = findViewById<ImageView>(R.id.BtnABMProfesional)
+        btnProfesional.setOnClickListener {
+            val intent = Intent(this, Profesional::class.java)
             startActivity(intent)
         }
     }
