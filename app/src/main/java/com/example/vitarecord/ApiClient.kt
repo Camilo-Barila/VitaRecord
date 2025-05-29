@@ -13,6 +13,6 @@ object ApiClient {
             .baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create()) // Para convertir JSON automáticamente
             .build()
-            .create(ApiService::class.java)
+            .create(ApiService::class.java)//pone la URL base, el converter JSON y crea una instancia de ApiService para que la app la use.
     }
 }

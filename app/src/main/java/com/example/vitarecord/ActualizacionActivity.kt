@@ -15,7 +15,7 @@ class ActualizacionActivity : AppCompatActivity() {
 
     private var usuarioId: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {//Chequea si recibe un ID de usuario (si viene de editar). Si es así, carga los datos actuales de ese usuario.
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_actualizacion)
 
@@ -36,7 +36,7 @@ class ActualizacionActivity : AppCompatActivity() {
         }
     }
 
-    private fun cargarDatosUsuario(usuarioId: String) {
+    private fun cargarDatosUsuario(usuarioId: String) {//Llama al endpoint de la API que trae el usuario por su ID (GET /usuarios/:id).  Carga los datos recibidos en los campos del formulario para que el usuario los pueda modificar.
         ApiClient.retrofit.obtenerUsuarioPorId(usuarioId)
             .enqueue(object : Callback<Usuario> {
                 override fun onResponse(call: Call<Usuario>, response: Response<Usuario>) {
@@ -58,7 +58,7 @@ class ActualizacionActivity : AppCompatActivity() {
 
 
 
-    private fun registrarUsuario() {
+    private fun registrarUsuario() { //Arma un objeto de datos (RegistroRequest) con los campos del formulario. es para registrar
         val registroRequest = getDatosUsuarioDesdeForm()
         if (registroRequest == null) return // validación falló
 
@@ -94,7 +94,7 @@ class ActualizacionActivity : AppCompatActivity() {
     }
 
     // Modificar usuario existente
-    private fun modificarUsuario(usuarioId: String) {
+    private fun modificarUsuario(usuarioId: String) {//Llama al endpoint de la API para modificar usuario (PUT /usuarios/:id), pasando el ID y los datos nuevos.
         val registroRequest = getDatosUsuarioDesdeForm()
         if (registroRequest == null) return // validación falló
 
