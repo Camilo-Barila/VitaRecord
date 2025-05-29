@@ -10,7 +10,7 @@ import retrofit2.http.PUT
 
 interface ApiService {
     @GET("/usuarios")
-    fun obtenerUsuarios(): Call<List<Usuario>>
+    fun obtenerUsuarios(): Call<List<Usuario>>//declara las funciones que pueden llamar a la api
 
     @POST("/recuperar-password")
     fun recuperarPassword(@Body datos: Map<String, String>): Call<RespuestaRecuperacion>
@@ -29,5 +29,9 @@ interface ApiService {
 
     @GET("/usuarios/{id}")
     fun obtenerUsuarioPorId(@Path("id") usuarioId: String): Call<Usuario>
+
+    @POST("profesionales")
+    fun registrarProfesional(@Body profesional: ProfesionalModel): Call<Void>
+
 
 }
