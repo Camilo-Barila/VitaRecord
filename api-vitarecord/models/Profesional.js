@@ -1,0 +1,17 @@
+const mongoose = require('mongoose');
+
+const ProfesionalSchema = new mongoose.Schema({
+  nombre: String,
+  apellido: String,
+  especialidad: String,
+  domicilio: String,
+  localidad: String,
+  provincia: String,
+  telFijo: String,
+  telCelular: String,
+  matriculaNacional: String,
+  matriculaProvincial: String,
+  horarioAtencion: String,
+  observaciones: String,
+  usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' }
+});

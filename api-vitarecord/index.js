@@ -4,6 +4,8 @@ require('dotenv').config();
 
 const Usuario = require('./models/Usuarios');
 const Persona = require('./models/Persona');
+const Profesional = require('./models/Profesional');
+
 
 const app = express(); // 👈 PRIMERO declarás app
 const PORT = process.env.PORT || 3000;
@@ -193,4 +195,39 @@ app.put('/usuarios/:id', async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`🌐 Servidor corriendo en el puerto ${PORT}`);
+});
+app.post('/profesionales', async (req, res) => {
+  const {
+    nombre, apellido, especialidad, domicilio, localidad,
+    provincia, telFijo, telCelular, matriculaNacional,
+    matriculaProvincial, horarioAtencion, observaciones, usuarioId
+  } = req.body;
+
+  if (!nombre || !apellido || !especialidad || !provincia || !usuarioId) {
+    return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
+  }
+
+  try {
+    const nuevoProfesional = new Profesional({
+      nombre,
+      apellido,
+      especialidad,
+      domicilio,
+      localidad,
+      provincia,
+      telFijo,
+      telCelular,
+      matriculaNacional,
+      matriculaProvincial,
+      horarioAtencion,
+      observaciones,
+      usuarioId
+    });
+
+    await nuevoProfesional.save();
+    res.status(201).json({ mensaje: 'Profesional guardado correctamente' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al guardar el profesional', error });
+  }
 });

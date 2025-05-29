@@ -1,6 +1,7 @@
 package com.example.vitarecord
 
 data class ProfesionalModel(
+    val usuarioId: String,
     val nombre: String,
     val apellido: String,
     val especialidad: String,

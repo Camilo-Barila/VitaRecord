@@ -13,12 +13,12 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-
-
 class Profesional : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profesional)
+
+        val idUsuario = intent.getStringExtra("usuarioId") ?: ""
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -53,11 +53,10 @@ class Profesional : AppCompatActivity() {
             }
 
             val profesional = ProfesionalModel(
-                nombre, apellido, especialidad, domicilio, localidad,
+                idUsuario, nombre, apellido, especialidad, domicilio, localidad,
                 provincia, telFijo, telCelular, matriculaNac, matriculaProv,
                 horarioAtencion, observaciones
             )
-
 
             Toast.makeText(this, "Profesional creado correctamente", Toast.LENGTH_SHORT).show()
 
@@ -66,7 +65,7 @@ class Profesional : AppCompatActivity() {
                 override fun onResponse(call: Call<Void>, response: Response<Void>) {
                     if (response.isSuccessful) {
                         Toast.makeText(this@Profesional, "Profesional registrado con éxito", Toast.LENGTH_LONG).show()
-                        finish() // opcional: cerrar la pantalla
+                        finish()
                     } else {
                         Toast.makeText(this@Profesional, "Error al registrar: ${response.code()}", Toast.LENGTH_LONG).show()
                     }
@@ -76,7 +75,7 @@ class Profesional : AppCompatActivity() {
                     Toast.makeText(this@Profesional, "Error de conexión: ${t.message}", Toast.LENGTH_LONG).show()
                 }
             })
-
         }
     }
 }
+
