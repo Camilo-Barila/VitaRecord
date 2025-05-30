@@ -36,10 +36,6 @@ class escritorio : AppCompatActivity() {
             intent.putExtra("usuarioId", idUsuario)  // reenviamos el ID
             startActivity(intent)
         }
-        val btnProfesional = findViewById<ImageView>(R.id.BtnABMProfesional)
-        btnProfesional.setOnClickListener {
-            val intent = Intent(this, Profesional::class.java)
-            startActivity(intent)
-        }
+
     }
 }

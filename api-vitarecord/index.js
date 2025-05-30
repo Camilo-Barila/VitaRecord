@@ -5,12 +5,14 @@ require('dotenv').config();
 const Usuario = require('./models/Usuarios');
 const Persona = require('./models/Persona');
 const Profesional = require('./models/Profesional');
+const especialidadRoutes = require('./routes/especialidad.routes');
 
 
 const app = express(); // 👈 PRIMERO declarás app
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use('/api', especialidadRoutes);
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log(' Conectado a MongoDB Atlas'))
   .catch(err => console.error('Error de conexión:', err));
