@@ -7,4 +7,4 @@ const especialidadSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model("Especialidad", especialidadSchema);
+module.exports = mongoose.model("Especialidad", especialidadSchema, "Especialidad");

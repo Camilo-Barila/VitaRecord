@@ -1,6 +1,8 @@
 package com.example.vitarecord
 
 import android.os.Bundle
+import android.util.Log
+import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.Spinner
@@ -14,10 +16,18 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class Profesional : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profesional)
 
+        // Referencia al spinner
+        val spinnerEspecialidad: Spinner = findViewById(R.id.SpiEspecialidad)
+
+        // Llamamos a la función que carga el spinner con datos de la API
+        cargarEspecialidadesDesdeApi(spinnerEspecialidad)
+
+        // Resto de tu código (idUsuario, ViewCompat, btnGuardar, etc.)
         val idUsuario = intent.getStringExtra("usuarioId") ?: ""
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -34,8 +44,13 @@ class Profesional : AppCompatActivity() {
         val btnGuardar = findViewById<ImageButton>(R.id.BtnGuardar)
         btnGuardar.setOnClickListener {
             val nombre = findViewById<EditText>(R.id.TxtNombreProfesional).text.toString().trim()
-            val apellido = findViewById<EditText>(R.id.TxtApellidoProfesional).text.toString().trim()
-            val especialidad = findViewById<Spinner>(R.id.SpiEspecialidad).selectedItem.toString()
+            val apellido =
+                findViewById<EditText>(R.id.TxtApellidoProfesional).text.toString().trim()
+            val especialidad = spinnerEspecialidad.selectedItem.toString()
+            if (especialidad == "Elija la especialidad") {
+                Toast.makeText(this, "Por favor seleccioná una especialidad válida", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             val domicilio = findViewById<EditText>(R.id.TxtDomicilioProfesional).text.toString().trim()
             val localidad = findViewById<Spinner>(R.id.SpiLocalidad).selectedItem.toString()
             val provincia = findViewById<Spinner>(R.id.SpiProvincia).selectedItem.toString()
@@ -44,11 +59,16 @@ class Profesional : AppCompatActivity() {
             val matriculaNac = findViewById<EditText>(R.id.TxtMatriculaNac).text.toString().trim()
             val matriculaProv = findViewById<EditText>(R.id.TxtMatriculaProv).text.toString().trim()
             val horarioAtencion = findViewById<Spinner>(R.id.SpiHorarios).selectedItem.toString()
-            val observaciones = findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
+            val observaciones =
+                findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
 
             // Validación básica
             if (nombre.isEmpty() || apellido.isEmpty() || especialidad == "Seleccione..." || provincia == "Seleccione...") {
-                Toast.makeText(this, "Por favor completá todos los campos obligatorios", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Por favor completá todos los campos obligatorios",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
@@ -64,18 +84,93 @@ class Profesional : AppCompatActivity() {
             call.enqueue(object : Callback<Void> {
                 override fun onResponse(call: Call<Void>, response: Response<Void>) {
                     if (response.isSuccessful) {
-                        Toast.makeText(this@Profesional, "Profesional registrado con éxito", Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this@Profesional,
+                            "Profesional registrado con éxito",
+                            Toast.LENGTH_LONG
+                        ).show()
                         finish()
                     } else {
-                        Toast.makeText(this@Profesional, "Error al registrar: ${response.code()}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this@Profesional,
+                            "Error al registrar: ${response.code()}",
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
                 }
 
                 override fun onFailure(call: Call<Void>, t: Throwable) {
-                    Toast.makeText(this@Profesional, "Error de conexión: ${t.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this@Profesional,
+                        "Error de conexión: ${t.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             })
         }
     }
+
+    private fun cargarEspecialidadesDesdeApi(spinner: Spinner) {
+        ApiClient.retrofit.obtenerEspecialidades().enqueue(object : Callback<List<Especialidad>> {
+            override fun onResponse(
+                call: Call<List<Especialidad>>,
+                response: Response<List<Especialidad>>
+            ) {
+                if (response.isSuccessful) {
+                    val listaEspecialidades = response.body()
+                    Log.d("ESPECIALIDADES", "Respuesta completa: $listaEspecialidades")
+
+                    if (!listaEspecialidades.isNullOrEmpty()) {
+                        // Agrego "Elija la especialidad" al principio de la lista
+                        val nombresEspecialidades = mutableListOf("Elija la especialidad")
+                        nombresEspecialidades.addAll(listaEspecialidades.map { it.nombre })
+
+                        Log.d("ESPECIALIDADES", "Nombres: $nombresEspecialidades")
+
+                        val adapter = ArrayAdapter(
+                            this@Profesional,
+                            android.R.layout.simple_spinner_item,
+                            nombresEspecialidades
+                        )
+                        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                        spinner.adapter = adapter
+
+                        // Mostrar el texto inicial en el spinner (por defecto el primero)
+                        spinner.setSelection(0)
+
+                        // Mostrar el primer nombre real como confirmación (opcional)
+                        Toast.makeText(
+                            this@Profesional,
+                            "Cargado: ${nombresEspecialidades[1]}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        Toast.makeText(this@Profesional, "Lista vacía", Toast.LENGTH_SHORT).show()
+                        Log.e("ESPECIALIDADES", "La lista de especialidades vino vacía")
+                    }
+                } else {
+                    Toast.makeText(
+                        this@Profesional,
+                        "Error al cargar especialidades: ${response.code()}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    Log.e(
+                        "ESPECIALIDADES",
+                        "Código de error: ${response.code()} - ${response.errorBody()?.string()}"
+                    )
+                }
+            }
+
+            override fun onFailure(call: Call<List<Especialidad>>, t: Throwable) {
+                Toast.makeText(
+                    this@Profesional,
+                    "Error de conexión: ${t.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+                Log.e("ESPECIALIDADES", "Error de red: ${t.message}", t)
+            }
+        })
+    }
 }
+
 

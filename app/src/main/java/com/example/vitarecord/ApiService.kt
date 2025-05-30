@@ -34,8 +34,8 @@ interface ApiService {
     fun registrarProfesional(@Body profesional: ProfesionalModel): Call<Void>
 
 
-     @GET("especialidades")
-     fun getEspecialidades(): Call<List<Especialidad>>
+    @GET("api/especialidades")
+    fun obtenerEspecialidades(): Call<List<Especialidad>>
 
 
 
