@@ -37,5 +37,12 @@ class escritorio : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnListado = findViewById<ImageView>(R.id.BtnListProfesionales)
+        btnListado.setOnClickListener {
+            val intent = Intent(this, ListadoProfesionales::class.java)
+            startActivity(intent)
+        }
+
+
     }
 }

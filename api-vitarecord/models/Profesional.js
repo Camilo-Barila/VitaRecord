@@ -15,3 +15,5 @@ const ProfesionalSchema = new mongoose.Schema({
   observaciones: String,
   usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' }
 });
+
+module.exports = mongoose.model('Profesional', ProfesionalSchema);
