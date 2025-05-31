@@ -2,6 +2,8 @@ package com.example.vitarecord
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.ImageButton
@@ -16,11 +18,11 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class Profesional : AppCompatActivity() {
+    private var listaProvincias: List<ProvinciaModel> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profesional)
-
 
         val spinnerEspecialidad: Spinner = findViewById(R.id.SpiEspecialidad)
         cargarEspecialidadesDesdeApi(spinnerEspecialidad)
@@ -28,6 +30,38 @@ class Profesional : AppCompatActivity() {
 
         val spinnerProvincia = findViewById<Spinner>(R.id.SpiProvincia)
         cargarProvinciasDesdeApi(spinnerProvincia)
+
+        val spinnerLocalidad = findViewById<Spinner>(R.id.SpiLocalidad)
+        spinnerLocalidad.isEnabled = false
+
+        spinnerProvincia.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                val provinciaSeleccionada = parent.getItemAtPosition(position).toString()
+
+                if (provinciaSeleccionada != "Elija una provincia") {
+                    val provincia = listaProvincias.find { it.nombre == provinciaSeleccionada }
+                    val localidades = provincia?.localidades ?: emptyList()
+
+                    val nombresLocalidades = mutableListOf("Elija una localidad")
+                    nombresLocalidades.addAll(localidades)
+
+                    val adapter = ArrayAdapter(
+                        this@Profesional,
+                        android.R.layout.simple_spinner_item,
+                        nombresLocalidades
+                    )
+                    adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                    spinnerLocalidad.adapter = adapter
+                    spinnerLocalidad.setSelection(0)
+                    spinnerLocalidad.isEnabled = true
+                } else {
+                    spinnerLocalidad.adapter = null
+                    spinnerLocalidad.isEnabled = false
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {}
+        }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -43,13 +77,14 @@ class Profesional : AppCompatActivity() {
         val btnGuardar = findViewById<ImageButton>(R.id.BtnGuardar)
         btnGuardar.setOnClickListener {
             val nombre = findViewById<EditText>(R.id.TxtNombreProfesional).text.toString().trim()
-            val apellido =
-                findViewById<EditText>(R.id.TxtApellidoProfesional).text.toString().trim()
+            val apellido = findViewById<EditText>(R.id.TxtApellidoProfesional).text.toString().trim()
             val especialidad = spinnerEspecialidad.selectedItem.toString()
+
             if (especialidad == "Elija la especialidad") {
                 Toast.makeText(this, "Por favor seleccioná una especialidad válida", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+
             val domicilio = findViewById<EditText>(R.id.TxtDomicilioProfesional).text.toString().trim()
             val localidad = findViewById<Spinner>(R.id.SpiLocalidad).selectedItem.toString()
             val provincia = findViewById<Spinner>(R.id.SpiProvincia).selectedItem.toString()
@@ -58,11 +93,15 @@ class Profesional : AppCompatActivity() {
             val matriculaNac = findViewById<EditText>(R.id.TxtMatriculaNac).text.toString().trim()
             val matriculaProv = findViewById<EditText>(R.id.TxtMatriculaProv).text.toString().trim()
             val horarioAtencion = findViewById<Spinner>(R.id.SpiHorarios).selectedItem.toString()
-            val observaciones =
-                findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
+            val observaciones = findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
 
-
-            if (nombre.isEmpty() || apellido.isEmpty() || especialidad == "Seleccione..." || provincia == "Seleccione...") {
+            if (
+                nombre.isEmpty() ||
+                apellido.isEmpty() ||
+                especialidad == "Seleccione..." || especialidad == "Elija la especialidad" ||
+                provincia == "Seleccione..." || provincia == "Elija una provincia" ||
+                localidad == "Elija una localidad"
+            ) {
                 Toast.makeText(
                     this,
                     "Por favor completá todos los campos obligatorios",
@@ -120,7 +159,6 @@ class Profesional : AppCompatActivity() {
                     Log.d("ESPECIALIDADES", "Respuesta completa: $listaEspecialidades")
 
                     if (!listaEspecialidades.isNullOrEmpty()) {
-                        // Agrego "Elija la especialidad" al principio de la lista
                         val nombresEspecialidades = mutableListOf("Elija la especialidad")
                         nombresEspecialidades.addAll(listaEspecialidades.map { it.nombre })
 
@@ -134,27 +172,7 @@ class Profesional : AppCompatActivity() {
                         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                         spinner.adapter = adapter
                         spinner.setSelection(0)
-
-
-                        Toast.makeText(
-                            this@Profesional,
-                            "Cargado: ${nombresEspecialidades[1]}",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    } else {
-                        Toast.makeText(this@Profesional, "Lista vacía", Toast.LENGTH_SHORT).show()
-                        Log.e("ESPECIALIDADES", "La lista de especialidades vino vacía")
                     }
-                } else {
-                    Toast.makeText(
-                        this@Profesional,
-                        "Error al cargar especialidades: ${response.code()}",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    Log.e(
-                        "ESPECIALIDADES",
-                        "Código de error: ${response.code()} - ${response.errorBody()?.string()}"
-                    )
                 }
             }
 
@@ -175,6 +193,7 @@ class Profesional : AppCompatActivity() {
                 if (response.isSuccessful) {
                     val listaProvincias = response.body()
                     if (!listaProvincias.isNullOrEmpty()) {
+                        this@Profesional.listaProvincias = listaProvincias
                         val nombresProvincias = mutableListOf("Elija una provincia")
                         nombresProvincias.addAll(listaProvincias.map { it.nombre })
 
@@ -198,7 +217,7 @@ class Profesional : AppCompatActivity() {
             }
         })
     }
-
 }
+
 
 
