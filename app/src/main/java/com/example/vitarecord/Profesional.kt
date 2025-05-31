@@ -21,14 +21,13 @@ class Profesional : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profesional)
 
-        // Referencia al spinner
+
         val spinnerEspecialidad: Spinner = findViewById(R.id.SpiEspecialidad)
-
-        // Llamamos a la función que carga el spinner con datos de la API
         cargarEspecialidadesDesdeApi(spinnerEspecialidad)
-
-        // Resto de tu código (idUsuario, ViewCompat, btnGuardar, etc.)
         val idUsuario = intent.getStringExtra("usuarioId") ?: ""
+
+        val spinnerProvincia = findViewById<Spinner>(R.id.SpiProvincia)
+        cargarProvinciasDesdeApi(spinnerProvincia)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -62,7 +61,7 @@ class Profesional : AppCompatActivity() {
             val observaciones =
                 findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
 
-            // Validación básica
+
             if (nombre.isEmpty() || apellido.isEmpty() || especialidad == "Seleccione..." || provincia == "Seleccione...") {
                 Toast.makeText(
                     this,
@@ -134,11 +133,9 @@ class Profesional : AppCompatActivity() {
                         )
                         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                         spinner.adapter = adapter
-
-                        // Mostrar el texto inicial en el spinner (por defecto el primero)
                         spinner.setSelection(0)
 
-                        // Mostrar el primer nombre real como confirmación (opcional)
+
                         Toast.makeText(
                             this@Profesional,
                             "Cargado: ${nombresEspecialidades[1]}",
@@ -171,6 +168,37 @@ class Profesional : AppCompatActivity() {
             }
         })
     }
+
+    private fun cargarProvinciasDesdeApi(spinner: Spinner) {
+        ApiClient.retrofit.obtenerProvincias().enqueue(object : Callback<List<ProvinciaModel>> {
+            override fun onResponse(call: Call<List<ProvinciaModel>>, response: Response<List<ProvinciaModel>>) {
+                if (response.isSuccessful) {
+                    val listaProvincias = response.body()
+                    if (!listaProvincias.isNullOrEmpty()) {
+                        val nombresProvincias = mutableListOf("Elija una provincia")
+                        nombresProvincias.addAll(listaProvincias.map { it.nombre })
+
+                        val adapter = ArrayAdapter(
+                            this@Profesional,
+                            android.R.layout.simple_spinner_item,
+                            nombresProvincias
+                        )
+                        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                        spinner.adapter = adapter
+                    } else {
+                        Toast.makeText(this@Profesional, "No hay provincias disponibles", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    Toast.makeText(this@Profesional, "Error al obtener provincias", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<List<ProvinciaModel>>, t: Throwable) {
+                Toast.makeText(this@Profesional, "Error de red: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
 }
 
 

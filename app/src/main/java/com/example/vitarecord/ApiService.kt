@@ -37,6 +37,9 @@ interface ApiService {
     @GET("api/especialidades")
     fun obtenerEspecialidades(): Call<List<Especialidad>>
 
+    @GET("api/provincias")
+    fun obtenerProvincias(): Call<List<ProvinciaModel>>
+
 
 
 }

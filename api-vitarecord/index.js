@@ -6,13 +6,14 @@ const Usuario = require('./models/Usuarios');
 const Persona = require('./models/Persona');
 const Profesional = require('./models/Profesional');
 const especialidadRoutes = require('./routes/especialidad.routes');
-
+const provinciaRoutes = require('./routes/provincia.routes');
 
 const app = express(); // 👈 PRIMERO declarás app
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use('/api', especialidadRoutes);
+app.use('/api', provinciaRoutes);
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log(' Conectado a MongoDB Atlas'))
   .catch(err => console.error('Error de conexión:', err));
