@@ -32,6 +32,8 @@ interface ApiService {
 
     @POST("profesionales")
     fun registrarProfesional(@Body profesional: ProfesionalModel): Call<Void>
+    @GET("/profesionales")
+    fun obtenerProfesionales(): Call<List<ProfesionalModel>>
 
 
     @GET("api/especialidades")

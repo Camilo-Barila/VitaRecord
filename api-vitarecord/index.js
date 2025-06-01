@@ -22,7 +22,7 @@ mongoose.connect(process.env.MONGODB_URI)
   .catch(err => console.error('Error de conexión:', err));
 
 app.get('/', (req, res) => {
-  res.send('API VitaRecord funcionando 🚀');
+  res.send('API VitaRecord funcionando');
 });
 
 app.get('/usuarios', async (req, res) => {
@@ -34,6 +34,18 @@ app.get('/usuarios', async (req, res) => {
     res.status(500).json({ mensaje: 'Error al obtener usuarios', error: err });
   }
 });
+
+app.get('/profesionales', async (req, res) => {
+  try {
+    const profesionales = await ProfesionalModel.find().populate('usuarioId');
+    res.json(profesionales);
+  } catch (err) {
+    console.error('ERROR EN /profesionales:', err);  // <-- AÑADIR ESTO
+    res.status(500).json({ mensaje: 'Error al obtener profesionales', error: err });
+  }
+});
+
+
 
 // Registro
 app.post('/registrarse', async (req, res) => {
