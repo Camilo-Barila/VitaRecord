@@ -7,6 +7,7 @@ const Persona = require('./models/Persona');
 const Profesional = require('./models/Profesional');
 const especialidadRoutes = require('./routes/especialidad.routes');
 const provinciaRoutes = require('./routes/provincia.routes');
+const horarioRoutes = require('./routes/horarioRoutes');
 
 const app = express(); // 👈 PRIMERO declarás app
 const PORT = process.env.PORT || 3000;
@@ -14,6 +15,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use('/api', especialidadRoutes);
 app.use('/api', provinciaRoutes);
+app.use('/api', horarioRoutes);
+
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log(' Conectado a MongoDB Atlas'))
   .catch(err => console.error('Error de conexión:', err));
@@ -200,6 +203,8 @@ app.listen(PORT, () => {
   console.log(`🌐 Servidor corriendo en el puerto ${PORT}`);
 });
 app.post('/profesionales', async (req, res) => {
+  console.log('📩 Llegó una solicitud a POST /profesionales');
+  console.log('📦 Body recibido:', req.body);
   const {
     nombre, apellido, especialidad, domicilio, localidad,
     provincia, telFijo, telCelular, matriculaNacional,
@@ -228,6 +233,7 @@ app.post('/profesionales', async (req, res) => {
     });
 
     await nuevoProfesional.save();
+    console.log('✅ Profesional guardado:', nuevoProfesional);
     res.status(201).json({ mensaje: 'Profesional guardado correctamente' });
   } catch (error) {
     console.error(error);

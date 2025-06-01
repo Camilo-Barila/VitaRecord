@@ -40,6 +40,7 @@ interface ApiService {
     @GET("api/provincias")
     fun obtenerProvincias(): Call<List<ProvinciaModel>>
 
-
+    @GET("api/horarios")
+    fun obtenerHorarios(): Call<List<HorarioAtencion>>
 
 }

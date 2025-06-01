@@ -26,6 +26,10 @@ class Profesional : AppCompatActivity() {
 
         val spinnerEspecialidad: Spinner = findViewById(R.id.SpiEspecialidad)
         cargarEspecialidadesDesdeApi(spinnerEspecialidad)
+
+        val spinnerHorarios = findViewById<Spinner>(R.id.SpiHorarios)
+        cargarHorariosDesdeApi(spinnerHorarios)
+
         val idUsuario = intent.getStringExtra("usuarioId") ?: ""
 
         val spinnerProvincia = findViewById<Spinner>(R.id.SpiProvincia)
@@ -122,6 +126,7 @@ class Profesional : AppCompatActivity() {
             call.enqueue(object : Callback<Void> {
                 override fun onResponse(call: Call<Void>, response: Response<Void>) {
                     if (response.isSuccessful) {
+                        Log.d("API", "Código: ${response.code()}, mensaje: ${response.message()}")
                         Toast.makeText(
                             this@Profesional,
                             "Profesional registrado con éxito",
@@ -129,6 +134,7 @@ class Profesional : AppCompatActivity() {
                         ).show()
                         finish()
                     } else {
+                        Log.e("API", "Error del servidor: ${response.code()}")
                         Toast.makeText(
                             this@Profesional,
                             "Error al registrar: ${response.code()}",
@@ -217,6 +223,38 @@ class Profesional : AppCompatActivity() {
             }
         })
     }
+    private fun cargarHorariosDesdeApi(spinner: Spinner) {
+        ApiClient.retrofit.obtenerHorarios().enqueue(object : Callback<List<HorarioAtencion>> {
+            override fun onResponse(
+                call: Call<List<HorarioAtencion>>,
+                response: Response<List<HorarioAtencion>>
+            ) {
+                if (response.isSuccessful) {
+                    val listaHorarios = response.body()
+                    if (!listaHorarios.isNullOrEmpty()) {
+                        val nombresHorarios = mutableListOf("Elija un horario")
+                        nombresHorarios.addAll(listaHorarios.map { it.rango })
+
+                        val adapter = ArrayAdapter(
+                            this@Profesional,
+                            android.R.layout.simple_spinner_item,
+                            nombresHorarios
+                        )
+                        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                        spinner.adapter = adapter
+                        spinner.setSelection(0)
+                    }
+                } else {
+                    Toast.makeText(this@Profesional, "Error al obtener horarios", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<List<HorarioAtencion>>, t: Throwable) {
+                Toast.makeText(this@Profesional, "Error de conexión: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
 }
 
 
