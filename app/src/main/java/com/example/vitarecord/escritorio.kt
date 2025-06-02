@@ -21,7 +21,8 @@ class escritorio : AppCompatActivity() {
             insets
         }
 
-        val idUsuario = intent.getStringExtra("ID") ?: ""
+        //no borrar-  val idUsuario = intent.getStringExtra("ID") ?: ""
+        val idUsuario = intent.getStringExtra("usuarioId") ?: ""
 
         val imageButton = findViewById<ImageButton>(R.id.imageButton2)
         imageButton.setOnClickListener {

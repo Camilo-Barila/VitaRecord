@@ -1,5 +1,6 @@
 package com.example.vitarecord
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -152,6 +153,15 @@ class Profesional : AppCompatActivity() {
                 }
             })
         }
+
+        val btnCancel = findViewById<ImageButton>(R.id.BtnCancel)
+        btnCancel.setOnClickListener {
+            val intent = Intent(this, escritorio::class.java)
+            intent.putExtra("usuarioId", idUsuario)
+            startActivity(intent)
+            finish()
+        }
+
     }
 
     private fun cargarEspecialidadesDesdeApi(spinner: Spinner) {

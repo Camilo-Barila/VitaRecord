@@ -4,7 +4,7 @@ require('dotenv').config();
 
 const Usuario = require('./models/Usuarios');
 const Persona = require('./models/Persona');
-const Profesional = require('./models/Profesional');
+const ProfesionalModel = require('./models/Profesional');
 const especialidadRoutes = require('./routes/especialidad.routes');
 const provinciaRoutes = require('./routes/provincia.routes');
 const horarioRoutes = require('./routes/horarioRoutes');
@@ -228,7 +228,7 @@ app.post('/profesionales', async (req, res) => {
   }
 
   try {
-    const nuevoProfesional = new Profesional({
+    const nuevoProfesional = new ProfesionalModel({
       nombre,
       apellido,
       especialidad,

@@ -56,9 +56,14 @@ class LoginActivity : AppCompatActivity() {
                 if (response.isSuccessful && response.body() != null) {
                     val loginResponse=response.body()!!
                     val Id = loginResponse.Id
+
+                    val sharedPreferences = getSharedPreferences("VitaPrefs", MODE_PRIVATE)
+                    sharedPreferences.edit().putString("usuarioId", Id).apply()
+
                     Toast.makeText(this@LoginActivity, "Login exitoso", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this@LoginActivity, escritorio::class.java)
-                    intent.putExtra("ID", Id)
+                    //intent.putExtra("ID", Id) NO BORRAR
+                    intent.putExtra("usuarioId", Id)
                     startActivity(intent)
                     finish()
 

@@ -1,6 +1,8 @@
 package com.example.vitarecord
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -57,6 +59,13 @@ class ListadoProfesionales : AppCompatActivity() {
                 Toast.makeText(this@ListadoProfesionales, "Error de conexión: ${t.message}", Toast.LENGTH_SHORT).show()
             }
         })
+
+        val btnCancel = findViewById<ImageButton>(R.id.btnCancel)
+        btnCancel.setOnClickListener {
+            val intent = Intent(this, escritorio::class.java)
+            startActivity(intent)
+            finish()
+        }
 
     }
 
