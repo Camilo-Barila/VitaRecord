@@ -35,15 +35,27 @@ app.get('/usuarios', async (req, res) => {
   }
 });
 
-app.get('/profesionales', async (req, res) => {
+app.get('/profesionales/:id', async (req, res) => {
+    try {
+        const profesional = await ProfesionalModel.findById(req.params.id);
+        if (!profesional) return res.status(404).json({ mensaje: 'No encontrado' });
+        res.json(profesional);
+    } catch (err) {
+        res.status(500).json({ mensaje: 'Error al obtener profesional', error: err });
+    }
+});
+
+app.delete('/profesionales/:id', async (req, res) => {
   try {
-    const profesionales = await ProfesionalModel.find().populate('usuarioId');
-    res.json(profesionales);
+    const result = await ProfesionalModel.findByIdAndDelete(req.params.id);
+    if (!result) return res.status(404).json({ mensaje: 'No encontrado' });
+    res.json({ mensaje: 'Eliminado correctamente' });
   } catch (err) {
-    console.error('ERROR EN /profesionales:', err);  // <-- AÑADIR ESTO
-    res.status(500).json({ mensaje: 'Error al obtener profesionales', error: err });
+    res.status(500).json({ mensaje: 'Error al eliminar profesional', error: err });
   }
 });
+
+
 
 
 
@@ -167,6 +179,15 @@ app.post('/recuperar-password', async (req, res) => {
     res.status(500).json({ mensaje: 'Error del servidor', error: err });
   }
 });
+app.get('/profesionales', async (req, res) => {
+  try {
+    const profesionales = await ProfesionalModel.find();
+    res.json(profesionales);
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al obtener profesionales', error: err });
+  }
+});
+
 
 // Obtener usuario por ID
 app.get('/usuarios/:id', async (req, res) => {
@@ -180,6 +201,17 @@ app.get('/usuarios/:id', async (req, res) => {
     res.status(500).json({ mensaje: 'Error al obtener usuario', error: err });
   }
 });
+
+app.put('/profesionales/:id', async (req, res) => {
+  try {
+    const profesionalActualizado = await ProfesionalModel.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!profesionalActualizado) return res.status(404).json({ mensaje: 'No encontrado' });
+    res.json({ mensaje: 'Profesional actualizado correctamente' });
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al actualizar profesional', error: err });
+  }
+});
+
 
 // Modificar usuario
 app.put('/usuarios/:id', async (req, res) => {
