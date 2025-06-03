@@ -14,6 +14,8 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import android.widget.Toast
+import android.widget.Button
+
 
 
 class ListadoProfesionales : AppCompatActivity() {
@@ -47,6 +49,38 @@ class ListadoProfesionales : AppCompatActivity() {
                             fila.addView(nombreText)
                             fila.addView(espText)
 
+                            // ---------- BOTÓN ELIMINAR ----------
+                            val btnEliminar = Button(this@ListadoProfesionales)
+                            btnEliminar.text = "Eliminar"
+                            btnEliminar.setOnClickListener {
+                                val id = prof._id ?: return@setOnClickListener
+                                ApiClient.retrofit.eliminarProfesional(prof._id).enqueue(object : Callback<Void> {
+                                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                                        if (response.isSuccessful) {
+                                            Toast.makeText(this@ListadoProfesionales, "Eliminado", Toast.LENGTH_SHORT).show()
+                                            recreate() // Refresca la pantalla
+                                        } else {
+                                            Toast.makeText(this@ListadoProfesionales, "Error al eliminar", Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                                    override fun onFailure(call: Call<Void>, t: Throwable) {
+                                        Toast.makeText(this@ListadoProfesionales, "Error de red", Toast.LENGTH_SHORT).show()
+                                    }
+                                })
+                            }
+                            fila.addView(btnEliminar)
+
+
+                            val btnEditar = Button(this@ListadoProfesionales)
+                            btnEditar.text = "Editar"
+                            btnEditar.setOnClickListener {
+                                val intent = Intent(this@ListadoProfesionales, Profesional::class.java)
+                                intent.putExtra("profesionalId", prof._id) // OJO, pasá el ID del profesional
+                                startActivity(intent)
+                            }
+
+                            fila.addView(btnEditar)
+
                             tabla.addView(fila)
                         }
                     }
@@ -54,6 +88,7 @@ class ListadoProfesionales : AppCompatActivity() {
                     Toast.makeText(this@ListadoProfesionales, "Error al obtener profesionales", Toast.LENGTH_SHORT).show()
                 }
             }
+
 
             override fun onFailure(call: Call<List<ProfesionalModel>>, t: Throwable) {
                 Toast.makeText(this@ListadoProfesionales, "Error de conexión: ${t.message}", Toast.LENGTH_SHORT).show()

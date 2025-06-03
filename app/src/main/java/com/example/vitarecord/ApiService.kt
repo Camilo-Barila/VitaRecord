@@ -6,6 +6,9 @@ import retrofit2.http.Body
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.PUT
+import retrofit2.http.DELETE
+
+
 
 
 interface ApiService {
@@ -44,5 +47,20 @@ interface ApiService {
 
     @GET("api/horarios")
     fun obtenerHorarios(): Call<List<HorarioAtencion>>
+
+    @GET("/profesionales/{id}")
+    fun obtenerProfesionalPorId(@Path("id") id: String): Call<ProfesionalModel>
+
+    @DELETE("profesionales/{id}")
+    fun eliminarProfesional(@Path("id") id: String): Call<Void>
+
+    @PUT("/profesionales/{id}")
+    fun modificarProfesional(@Path("id") id: String, @Body profesional: ProfesionalModel): Call<Void>
+
+
+
+
+
+
 
 }

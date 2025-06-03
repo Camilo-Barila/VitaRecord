@@ -20,10 +20,16 @@ import retrofit2.Response
 
 class Profesional : AppCompatActivity() {
     private var listaProvincias: List<ProvinciaModel> = emptyList()
+    private var profesionalId: String? = null
+    private var usuarioId: String? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profesional)
+
+        profesionalId = intent.getStringExtra("profesionalId")
+        usuarioId = intent.getStringExtra("usuarioId") ?: ""
 
         val spinnerEspecialidad: Spinner = findViewById(R.id.SpiEspecialidad)
         cargarEspecialidadesDesdeApi(spinnerEspecialidad)
@@ -78,18 +84,15 @@ class Profesional : AppCompatActivity() {
             )
             insets
         }
+        if (!profesionalId.isNullOrEmpty()) {
+            cargarDatosProfesional(profesionalId!!)
+        }
 
         val btnGuardar = findViewById<ImageButton>(R.id.BtnGuardar)
         btnGuardar.setOnClickListener {
             val nombre = findViewById<EditText>(R.id.TxtNombreProfesional).text.toString().trim()
             val apellido = findViewById<EditText>(R.id.TxtApellidoProfesional).text.toString().trim()
             val especialidad = spinnerEspecialidad.selectedItem.toString()
-
-            if (especialidad == "Elija la especialidad") {
-                Toast.makeText(this, "Por favor seleccioná una especialidad válida", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
             val domicilio = findViewById<EditText>(R.id.TxtDomicilioProfesional).text.toString().trim()
             val localidad = findViewById<Spinner>(R.id.SpiLocalidad).selectedItem.toString()
             val provincia = findViewById<Spinner>(R.id.SpiProvincia).selectedItem.toString()
@@ -115,43 +118,58 @@ class Profesional : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Usa el id SOLO si es edición, si no va null
             val profesional = ProfesionalModel(
-                idUsuario, nombre, apellido, especialidad, domicilio, localidad,
-                provincia, telFijo, telCelular, matriculaNac, matriculaProv,
-                horarioAtencion, observaciones
+                _id = profesionalId,
+                usuarioId = usuarioId ?: "",
+                nombre = nombre,
+                apellido = apellido,
+                especialidad = especialidad,
+                domicilio = domicilio,
+                localidad = localidad,
+                provincia = provincia,
+                telFijo = telFijo,
+                telCelular = telCelular,
+                matriculaNacional = matriculaNac,
+                matriculaProvincial = matriculaProv,
+                horarioAtencion = horarioAtencion,
+                observaciones = observaciones
             )
 
-            Toast.makeText(this, "Profesional creado correctamente", Toast.LENGTH_SHORT).show()
-
-            val call = ApiClient.retrofit.registrarProfesional(profesional)
-            call.enqueue(object : Callback<Void> {
-                override fun onResponse(call: Call<Void>, response: Response<Void>) {
-                    if (response.isSuccessful) {
-                        Log.d("API", "Código: ${response.code()}, mensaje: ${response.message()}")
-                        Toast.makeText(
-                            this@Profesional,
-                            "Profesional registrado con éxito",
-                            Toast.LENGTH_LONG
-                        ).show()
-                        finish()
-                    } else {
-                        Log.e("API", "Error del servidor: ${response.code()}")
-                        Toast.makeText(
-                            this@Profesional,
-                            "Error al registrar: ${response.code()}",
-                            Toast.LENGTH_LONG
-                        ).show()
+            // Lógica: si hay id -> editar (PUT). Si no, alta (POST)
+            if (profesionalId.isNullOrEmpty()) {
+                // POST
+                val call = ApiClient.retrofit.registrarProfesional(profesional)
+                call.enqueue(object : Callback<Void> {
+                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                        if (response.isSuccessful) {
+                            Toast.makeText(this@Profesional, "Profesional registrado con éxito", Toast.LENGTH_LONG).show()
+                            finish()
+                        } else {
+                            Toast.makeText(this@Profesional, "Error al registrar: ${response.code()}", Toast.LENGTH_LONG).show()
+                        }
                     }
-                }
-
-                override fun onFailure(call: Call<Void>, t: Throwable) {
-                    Toast.makeText(
-                        this@Profesional,
-                        "Error de conexión: ${t.message}",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            })
+                    override fun onFailure(call: Call<Void>, t: Throwable) {
+                        Toast.makeText(this@Profesional, "Error de conexión: ${t.message}", Toast.LENGTH_LONG).show()
+                    }
+                })
+            } else {
+                // PUT
+                val call = ApiClient.retrofit.modificarProfesional(profesionalId!!, profesional)
+                call.enqueue(object : Callback<Void> {
+                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                        if (response.isSuccessful) {
+                            Toast.makeText(this@Profesional, "Profesional actualizado", Toast.LENGTH_LONG).show()
+                            finish()
+                        } else {
+                            Toast.makeText(this@Profesional, "Error al actualizar: ${response.code()}", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                    override fun onFailure(call: Call<Void>, t: Throwable) {
+                        Toast.makeText(this@Profesional, "Error de conexión: ${t.message}", Toast.LENGTH_LONG).show()
+                    }
+                })
+            }
         }
 
         val btnCancel = findViewById<ImageButton>(R.id.BtnCancel)
@@ -163,6 +181,33 @@ class Profesional : AppCompatActivity() {
         }
 
     }
+
+    private fun cargarDatosProfesional(id: String) {
+        ApiClient.retrofit.obtenerProfesionalPorId(id).enqueue(object : Callback<ProfesionalModel> {
+            override fun onResponse(call: Call<ProfesionalModel>, response: Response<ProfesionalModel>) {
+                if (response.isSuccessful) {
+                    val prof = response.body()
+                    if (prof != null) {
+                        findViewById<EditText>(R.id.TxtNombreProfesional).setText(prof.nombre)
+                        findViewById<EditText>(R.id.TxtApellidoProfesional).setText(prof.apellido)
+                        findViewById<EditText>(R.id.TxtDomicilioProfesional).setText(prof.domicilio)
+                        findViewById<EditText>(R.id.TxtTelFijoProf).setText(prof.telFijo)
+                        findViewById<EditText>(R.id.TxtTelCelProf).setText(prof.telCelular)
+                        findViewById<EditText>(R.id.TxtMatriculaNac).setText(prof.matriculaNacional)
+                        findViewById<EditText>(R.id.TxtMatriculaProv).setText(prof.matriculaProvincial)
+                        findViewById<EditText>(R.id.TxtObservacionesProfesional).setText(prof.observaciones)
+                        // Los Spinners se seleccionan después cuando ya estén cargados (si querés te paso cómo)
+                    }
+                } else {
+                    Toast.makeText(this@Profesional, "Error al obtener profesional", Toast.LENGTH_SHORT).show()
+                }
+            }
+            override fun onFailure(call: Call<ProfesionalModel>, t: Throwable) {
+                Toast.makeText(this@Profesional, "Error al conectar", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
 
     private fun cargarEspecialidadesDesdeApi(spinner: Spinner) {
         ApiClient.retrofit.obtenerEspecialidades().enqueue(object : Callback<List<Especialidad>> {
