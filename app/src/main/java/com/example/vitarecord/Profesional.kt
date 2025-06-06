@@ -197,6 +197,7 @@ class Profesional : AppCompatActivity() {
                         findViewById<EditText>(R.id.TxtMatriculaProv).setText(prof.matriculaProvincial)
                         findViewById<EditText>(R.id.TxtObservacionesProfesional).setText(prof.observaciones)
                         // Los Spinners se seleccionan después cuando ya estén cargados (si querés te paso cómo)
+                        usuarioId = prof.usuarioId
                     }
                 } else {
                     Toast.makeText(this@Profesional, "Error al obtener profesional", Toast.LENGTH_SHORT).show()
