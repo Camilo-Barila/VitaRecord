@@ -49,11 +49,11 @@ class Profesional : AppCompatActivity() {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                 val provinciaSeleccionada = parent.getItemAtPosition(position).toString()
 
-                if (provinciaSeleccionada != "Elija una provincia") {
+                if (provinciaSeleccionada != "* Elija una provincia") {
                     val provincia = listaProvincias.find { it.nombre == provinciaSeleccionada }
                     val localidades = provincia?.localidades ?: emptyList()
 
-                    val nombresLocalidades = mutableListOf("Elija una localidad")
+                    val nombresLocalidades = mutableListOf("* Elija una localidad")
                     nombresLocalidades.addAll(localidades)
 
                     val adapter = ArrayAdapter(
@@ -103,12 +103,22 @@ class Profesional : AppCompatActivity() {
             val horarioAtencion = findViewById<Spinner>(R.id.SpiHorarios).selectedItem.toString()
             val observaciones = findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
 
+            val nombreEdit = findViewById<EditText>(R.id.TxtNombreProfesional)
+            val apellidoEdit = findViewById<EditText>(R.id.TxtApellidoProfesional)
+            val domicilioEdit = findViewById<EditText>(R.id.TxtDomicilioProfesional)
+
+            if (nombre.isEmpty()) nombreEdit.error = "Campo obligatorio"
+            if (apellido.isEmpty()) apellidoEdit.error = "Campo obligatorio"
+            if (domicilio.isEmpty()) domicilioEdit.error = "Campo obligatorio"
+
             if (
                 nombre.isEmpty() ||
                 apellido.isEmpty() ||
-                especialidad == "Seleccione..." || especialidad == "Elija la especialidad" ||
-                provincia == "Seleccione..." || provincia == "Elija una provincia" ||
-                localidad == "Elija una localidad"
+                domicilio.isEmpty() ||
+                especialidad == "Seleccione..." || especialidad == "* Elija la especialidad" ||
+                provincia == "Seleccione..." || provincia == "* Elija una provincia" ||
+                localidad == "* Elija una localidad" ||
+                horarioAtencion == "* Elija un horario"
             ) {
                 Toast.makeText(
                     this,
@@ -221,7 +231,7 @@ class Profesional : AppCompatActivity() {
                     Log.d("ESPECIALIDADES", "Respuesta completa: $listaEspecialidades")
 
                     if (!listaEspecialidades.isNullOrEmpty()) {
-                        val nombresEspecialidades = mutableListOf("Elija la especialidad")
+                        val nombresEspecialidades = mutableListOf("* Elija la especialidad")
                         nombresEspecialidades.addAll(listaEspecialidades.map { it.nombre })
 
                         Log.d("ESPECIALIDADES", "Nombres: $nombresEspecialidades")
@@ -256,7 +266,7 @@ class Profesional : AppCompatActivity() {
                     val listaProvincias = response.body()
                     if (!listaProvincias.isNullOrEmpty()) {
                         this@Profesional.listaProvincias = listaProvincias
-                        val nombresProvincias = mutableListOf("Elija una provincia")
+                        val nombresProvincias = mutableListOf("* Elija una provincia")
                         nombresProvincias.addAll(listaProvincias.map { it.nombre })
 
                         val adapter = ArrayAdapter(
@@ -288,7 +298,7 @@ class Profesional : AppCompatActivity() {
                 if (response.isSuccessful) {
                     val listaHorarios = response.body()
                     if (!listaHorarios.isNullOrEmpty()) {
-                        val nombresHorarios = mutableListOf("Elija un horario")
+                        val nombresHorarios = mutableListOf("* Elija un horario")
                         nombresHorarios.addAll(listaHorarios.map { it.rango })
 
                         val adapter = ArrayAdapter(

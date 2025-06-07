@@ -17,6 +17,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:scaleType="centerCrop"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/TblListado"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btnDelete"
@@ -30,6 +31,7 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:scaleType="centerCrop"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/TblListado"
         app:layout_constraintStart_toEndOf="@id/btnEdit"
         app:layout_constraintEnd_toStartOf="@+id/btnCancel"
@@ -40,14 +42,12 @@
         android:id="@+id/btnCancel"
         android:layout_width="70dp"
         android:layout_height="70dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="20dp"
         android:layout_marginTop="16dp"
         android:scaleType="centerCrop"
         app:layout_constraintTop_toBottomOf="@id/TblListado"
-        app:layout_constraintStart_toEndOf="@id/btnDelete"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.5"
         app:srcCompat="@drawable/resource_return" />
 
     <ImageButton

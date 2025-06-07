@@ -79,7 +79,10 @@
         android:ems="10"
         android:hint="*Nombre de Usuario"
         android:inputType="text"
-        android:textSize="12sp"
+        android:textSize="16sp"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView" />
@@ -93,7 +96,10 @@
         android:ems="10"
         android:hint="*Contraseña"
         android:inputType="textPassword"
-        android:textSize="12sp"
+        android:textSize="16sp"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtNombreUsuario" />
