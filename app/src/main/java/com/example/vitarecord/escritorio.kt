@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -19,6 +20,11 @@ class escritorio : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        val tvCerrarSesion = findViewById<TextView>(R.id.tvCerrarSesion)
+        tvCerrarSesion.setOnClickListener {
+            cerrarSesion()
         }
 
         //no borrar-  val idUsuario = intent.getStringExtra("ID") ?: ""
@@ -45,5 +51,17 @@ class escritorio : AppCompatActivity() {
         }
 
 
+    }
+
+    private fun cerrarSesion() {
+        // Limpiamos las SharedPreferences o donde guardes la sesión
+        val prefs = getSharedPreferences("miAppPrefs", MODE_PRIVATE)
+        prefs.edit().clear().apply()
+
+        // Regresamos a LoginActivity (cambia por la actividad de login que tengas)
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 }

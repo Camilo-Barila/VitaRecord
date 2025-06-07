@@ -89,46 +89,74 @@ class Profesional : AppCompatActivity() {
         }
 
         val btnGuardar = findViewById<ImageButton>(R.id.BtnGuardar)
-        btnGuardar.setOnClickListener {
-            val nombre = findViewById<EditText>(R.id.TxtNombreProfesional).text.toString().trim()
-            val apellido = findViewById<EditText>(R.id.TxtApellidoProfesional).text.toString().trim()
-            val especialidad = spinnerEspecialidad.selectedItem.toString()
-            val domicilio = findViewById<EditText>(R.id.TxtDomicilioProfesional).text.toString().trim()
-            val localidad = findViewById<Spinner>(R.id.SpiLocalidad).selectedItem.toString()
-            val provincia = findViewById<Spinner>(R.id.SpiProvincia).selectedItem.toString()
-            val telFijo = findViewById<EditText>(R.id.TxtTelFijoProf).text.toString().trim()
-            val telCelular = findViewById<EditText>(R.id.TxtTelCelProf).text.toString().trim()
-            val matriculaNac = findViewById<EditText>(R.id.TxtMatriculaNac).text.toString().trim()
-            val matriculaProv = findViewById<EditText>(R.id.TxtMatriculaProv).text.toString().trim()
-            val horarioAtencion = findViewById<Spinner>(R.id.SpiHorarios).selectedItem.toString()
-            val observaciones = findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
+                btnGuardar.setOnClickListener {
+                val nombreEdit = findViewById<EditText>(R.id.TxtNombreProfesional)
+                val apellidoEdit = findViewById<EditText>(R.id.TxtApellidoProfesional)
+                val domicilioEdit = findViewById<EditText>(R.id.TxtDomicilioProfesional)
 
-            val nombreEdit = findViewById<EditText>(R.id.TxtNombreProfesional)
-            val apellidoEdit = findViewById<EditText>(R.id.TxtApellidoProfesional)
-            val domicilioEdit = findViewById<EditText>(R.id.TxtDomicilioProfesional)
+                val nombre = nombreEdit.text.toString().trim()
+                val apellido = apellidoEdit.text.toString().trim()
+                val domicilio = domicilioEdit.text.toString().trim()
 
-            if (nombre.isEmpty()) nombreEdit.error = "Campo obligatorio"
-            if (apellido.isEmpty()) apellidoEdit.error = "Campo obligatorio"
-            if (domicilio.isEmpty()) domicilioEdit.error = "Campo obligatorio"
+                val especialidad = spinnerEspecialidad.selectedItem.toString()
+                val spinnerLocalidad = findViewById<Spinner>(R.id.SpiLocalidad)
+                val localidad = spinnerLocalidad.selectedItem?.toString() ?: ""
+                val provincia = findViewById<Spinner>(R.id.SpiProvincia).selectedItem.toString()
+                val horarioAtencion = findViewById<Spinner>(R.id.SpiHorarios).selectedItem.toString()
 
-            if (
-                nombre.isEmpty() ||
-                apellido.isEmpty() ||
-                domicilio.isEmpty() ||
-                especialidad == "Seleccione..." || especialidad == "* Elija la especialidad" ||
-                provincia == "Seleccione..." || provincia == "* Elija una provincia" ||
-                localidad == "* Elija una localidad" ||
-                horarioAtencion == "* Elija un horario"
-            ) {
-                Toast.makeText(
-                    this,
-                    "Por favor completá todos los campos obligatorios",
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
+                val telFijo = findViewById<EditText>(R.id.TxtTelFijoProf).text.toString().trim()
+                val telCelular = findViewById<EditText>(R.id.TxtTelCelProf).text.toString().trim()
+                val matriculaNac = findViewById<EditText>(R.id.TxtMatriculaNac).text.toString().trim()
+                val matriculaProv = findViewById<EditText>(R.id.TxtMatriculaProv).text.toString().trim()
+                val observaciones = findViewById<EditText>(R.id.TxtObservacionesProfesional).text.toString().trim()
 
-            // Usa el id SOLO si es edición, si no va null
+
+                var hayErrores = false
+
+                if (nombre.isEmpty()) {
+                    nombreEdit.error = "Campo obligatorio"
+                    hayErrores = true
+                }
+
+                if (apellido.isEmpty()) {
+                    apellidoEdit.error = "Campo obligatorio"
+                    hayErrores = true
+                }
+
+                if (domicilio.isEmpty()) {
+                    domicilioEdit.error = "Campo obligatorio"
+                    hayErrores = true
+                }
+
+                if (especialidad == "Seleccione..." || especialidad == "* Elija la especialidad") {
+                    marcarErrorEnSpinner(spinnerEspecialidad)
+                    hayErrores = true
+                }
+
+                if (provincia == "Seleccione..." || provincia == "* Elija una provincia") {
+                    marcarErrorEnSpinner(findViewById(R.id.SpiProvincia))
+                    hayErrores = true
+                }
+
+                if (localidad == "* Elija una localidad") {
+                    marcarErrorEnSpinner(findViewById(R.id.SpiLocalidad))
+                    hayErrores = true
+                }
+
+                if (horarioAtencion == "* Elija un horario") {
+                    marcarErrorEnSpinner(findViewById(R.id.SpiHorarios))
+                    hayErrores = true
+                }
+
+                if (hayErrores) {
+                    Toast.makeText(
+                        this,
+                        "Por favor completá todos los campos obligatorios",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    return@setOnClickListener
+                }
+
             val profesional = ProfesionalModel(
                 _id = profesionalId,
                 usuarioId = usuarioId ?: "",
@@ -319,6 +347,14 @@ class Profesional : AppCompatActivity() {
                 Toast.makeText(this@Profesional, "Error de conexión: ${t.message}", Toast.LENGTH_SHORT).show()
             }
         })
+    }
+
+    fun marcarErrorEnSpinner(spinner: Spinner) {
+        val view = spinner.selectedView
+        if (view is android.widget.TextView) {
+            view.setTextColor(resources.getColor(android.R.color.holo_red_dark))
+            view.text = "¡Campo obligatorio!"
+        }
     }
 
 }
