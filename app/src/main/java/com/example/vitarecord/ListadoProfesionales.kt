@@ -21,6 +21,8 @@ import retrofit2.Response
 import android.widget.Toast
 import android.widget.Button
 import android.widget.Spinner
+import androidx.appcompat.app.AlertDialog
+
 
 
 class ListadoProfesionales : AppCompatActivity() {
@@ -130,21 +132,33 @@ class ListadoProfesionales : AppCompatActivity() {
             val btnEliminar = Button(this)
             btnEliminar.text = "Eliminar"
             btnEliminar.setOnClickListener {
-                val id = prof._id ?: return@setOnClickListener
-                ApiClient.retrofit.eliminarProfesional(id).enqueue(object : Callback<Void> {
-                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
-                        if (response.isSuccessful) {
-                            Toast.makeText(this@ListadoProfesionales, "Eliminado", Toast.LENGTH_SHORT).show()
-                            recreate()
-                        } else {
-                            Toast.makeText(this@ListadoProfesionales, "Error al eliminar", Toast.LENGTH_SHORT).show()
-                        }
-                    }
+                btnEliminar.setOnClickListener {
+                    val id = prof._id ?: return@setOnClickListener
 
-                    override fun onFailure(call: Call<Void>, t: Throwable) {
-                        Toast.makeText(this@ListadoProfesionales, "Error de red", Toast.LENGTH_SHORT).show()
-                    }
-                })
+                    // validacion
+                    AlertDialog.Builder(this)
+                        .setTitle("Confirmar eliminación")
+                        .setMessage("¿Seguro que deseas eliminar a ${prof.nombre}? Esta acción no se puede deshacer.")
+                        .setPositiveButton("Eliminar") { _, _ ->
+                            // Si confirma, se ejecuta esto
+                            ApiClient.retrofit.eliminarProfesional(id).enqueue(object : Callback<Void> {
+                                override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                                    if (response.isSuccessful) {
+                                        Toast.makeText(this@ListadoProfesionales, "Eliminado", Toast.LENGTH_SHORT).show()
+                                        recreate()
+                                    } else {
+                                        Toast.makeText(this@ListadoProfesionales, "Error al eliminar", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+
+                                override fun onFailure(call: Call<Void>, t: Throwable) {
+                                    Toast.makeText(this@ListadoProfesionales, "Error de red", Toast.LENGTH_SHORT).show()
+                                }
+                            })
+                        }
+                        .setNegativeButton("Cancelar", null)
+                        .show()
+                }
             }
 
             fila.addView(btnEliminar)

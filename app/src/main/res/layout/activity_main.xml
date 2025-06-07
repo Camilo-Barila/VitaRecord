@@ -5,7 +5,7 @@
     android:id="@+id/LoginActivity"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/_608c2e6_7c5e_412e_8ef6_77af79d1d317"
+    android:background="@color/material_dynamic_primary60"
     android:backgroundTint="#4EFFFFFF"
     android:backgroundTintMode="screen"
     tools:context=".MainActivity">

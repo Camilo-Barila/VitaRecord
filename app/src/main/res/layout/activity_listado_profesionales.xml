@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/_608c2e6_7c5e_412e_8ef6_77af79d1d317"
+    android:background="@color/material_dynamic_primary60"
     android:backgroundTint="#4FFFFFFF"
     android:backgroundTintMode="screen"
     tools:context=".ListadoProfesionales">
@@ -18,10 +18,10 @@
         android:layout_marginTop="16dp"
         android:scaleType="centerCrop"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/TblListado"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/btnDelete"
         app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/TblListado"
         app:srcCompat="@drawable/edit" />
 
     <ImageButton
@@ -32,10 +32,10 @@
         android:layout_marginTop="16dp"
         android:scaleType="centerCrop"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/TblListado"
-        app:layout_constraintStart_toEndOf="@id/btnEdit"
         app:layout_constraintEnd_toStartOf="@+id/btnCancel"
         app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@id/btnEdit"
+        app:layout_constraintTop_toBottomOf="@id/TblListado"
         app:srcCompat="@drawable/delete" />
 
     <ImageButton
@@ -44,10 +44,10 @@
         android:layout_height="70dp"
         android:layout_marginTop="16dp"
         android:scaleType="centerCrop"
-        app:layout_constraintTop_toBottomOf="@id/TblListado"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/TblListado"
         app:srcCompat="@drawable/resource_return" />
 
     <ImageButton
@@ -79,10 +79,10 @@
         android:id="@+id/spiEspecialidad"
         android:layout_width="312dp"
         android:layout_height="35dp"
+        android:layout_marginStart="48dp"
         android:layout_marginTop="32dp"
         android:background="@color/white"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="48dp"
         app:layout_constraintTop_toBottomOf="@+id/textView9" />
 
     <Spinner
@@ -106,7 +106,6 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toEndOf="@+id/spiLocalidad"
         app:layout_constraintTop_toBottomOf="@+id/spiEspecialidad" />
-
 
 
     <TableLayout

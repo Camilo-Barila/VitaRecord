@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/_608c2e6_7c5e_412e_8ef6_77af79d1d317"
+    android:background="@color/material_dynamic_primary60"
     android:backgroundTint="#4FFFFFFF"
     android:backgroundTintMode="screen"
     tools:context=".escritorio">
@@ -28,7 +28,7 @@
         android:id="@+id/textView8"
         android:layout_width="209dp"
         android:layout_height="60dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="32dp"
         android:text="@string/app_name"
         android:textAlignment="center"
         android:textColor="@color/white"
@@ -64,17 +64,17 @@
         android:id="@+id/tvCerrarSesion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Cerrar sesión"
-        android:textColor="@android:color/white"
-        android:textStyle="bold"
-        android:textSize="16sp"
         android:clickable="true"
         android:focusable="true"
+        android:gravity="center"
         android:padding="12dp"
+        android:text="Cerrar sesión"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
