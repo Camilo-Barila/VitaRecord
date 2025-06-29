@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/material_dynamic_primary60"
+    android:backgroundTint="#4FFFFFFF"
+    android:backgroundTintMode="screen"
+    tools:context=".TurnoMedico">
+
+    <TextView
+        android:id="@+id/textView13"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="116dp"
+        android:background="#B0000000"
+        android:fontFamily="sans-serif"
+        android:shadowColor="#80000000"
+        android:text="* Datos Obligatorios"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtObservaciones" />
+
+    <ImageButton
+        android:id="@+id/btnGuardar"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginTop="40dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintEnd_toStartOf="@+id/btnCancel3"
+        app:layout_constraintHorizontal_bias="0.004"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtObservaciones"
+        app:srcCompat="@drawable/check_mark" />
+
+    <ImageButton
+        android:id="@+id/btnCancel3"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="48dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtObservaciones"
+        app:srcCompat="@drawable/resource_return" />
+
+    <Spinner
+        android:id="@+id/spiProfesional"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        android:backgroundTintMode="add"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.484"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtPaciente" />
+
+    <Spinner
+        android:id="@+id/spiTipoTurno"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="9dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        android:backgroundTintMode="add"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spiProfesional" />
+
+    <Spinner
+        android:id="@+id/spiHorarioDisponible"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/white"
+        android:backgroundTint="@color/white"
+        android:backgroundTintMode="add"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.515"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/DateFechaTurno" />
+
+    <EditText
+        android:id="@+id/txtPaciente"
+        android:layout_width="312dp"
+        android:layout_height="35dp"
+        android:layout_marginTop="24dp"
+        android:background="#FDFDFD"
+        android:ems="10"
+        android:fontFamily="sans-serif"
+        android:hint="*Paciente"
+        android:inputType="text"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.515"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/TxtVFechaRegistro" />
+
+    <TextView
+        android:id="@+id/textView11"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Turno Medico"
+        android:textColor="@color/white"
+        android:textColorLink="@color/white"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/TxtVFechaRegistro"
+        android:layout_width="159dp"
+        android:layout_height="29dp"
+        android:layout_marginTop="36dp"
+        android:background="#A09E9E"
+        android:text="Fecha Registro"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@+id/textView11"
+        tools:layout_editor_absoluteX="204dp" />
+
+    <EditText
+        android:id="@+id/DateFechaTurno"
+        android:layout_width="309dp"
+        android:layout_height="37dp"
+        android:layout_marginTop="16dp"
+        android:ems="10"
+        android:inputType="date"
+        app:layout_constraintTop_toBottomOf="@+id/spiTipoTurno"
+        tools:layout_editor_absoluteX="49dp" />
+
+    <EditText
+        android:id="@+id/TxtObservaciones"
+        android:layout_width="311dp"
+        android:layout_height="199dp"
+        android:layout_marginTop="12dp"
+        android:ems="10"
+        android:gravity="start|top"
+        android:hint="Observaciones"
+        android:inputType="textMultiLine"
+        app:layout_constraintTop_toBottomOf="@+id/spiHorarioDisponible"
+        tools:layout_editor_absoluteX="49dp" />
+</androidx.constraintlayout.widget.ConstraintLayout>
