@@ -50,6 +50,20 @@ class escritorio : AppCompatActivity() {
             startActivity(intent)
         }
 
+        val btnTurnos = findViewById<ImageView>(R.id.btnABMTurnos)
+        btnTurnos.setOnClickListener {
+            val intent = Intent(this, TurnoMedico::class.java)
+            startActivity(intent)
+        }
+
+        val btnListadoTurnos = findViewById<ImageView>(R.id.btnLisTurnos)
+        btnListadoTurnos.setOnClickListener {
+            val intent = Intent(this, Listado_turnos::class.java)
+            startActivity(intent)
+        }
+
+
+
 
     }
 
