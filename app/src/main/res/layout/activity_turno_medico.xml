@@ -92,7 +92,7 @@
 
     <EditText
         android:id="@+id/txtPaciente"
-        android:layout_width="312dp"
+        android:layout_width="307dp"
         android:layout_height="35dp"
         android:layout_marginTop="24dp"
         android:background="#FDFDFD"
@@ -124,25 +124,38 @@
 
     <TextView
         android:id="@+id/TxtVFechaRegistro"
-        android:layout_width="159dp"
-        android:layout_height="29dp"
+        android:layout_width="312dp"
+        android:layout_height="40dp"
         android:layout_marginTop="36dp"
-        android:background="#A09E9E"
+        android:background="@drawable/bg_fecha_registro"
+        android:gravity="center"
         android:text="Fecha Registro"
-        android:textAlignment="center"
+        android:textColor="@color/white"
         android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@+id/textView11"
-        tools:layout_editor_absoluteX="204dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"/>
+
 
     <EditText
         android:id="@+id/DateFechaTurno"
-        android:layout_width="309dp"
-        android:layout_height="37dp"
+        android:layout_width="312dp"
+        android:layout_height="40dp"
         android:layout_marginTop="16dp"
-        android:ems="10"
-        android:inputType="date"
+        android:background="@drawable/bg_fecha_turno"
+        android:hint="Elija la fecha del turno"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:padding="10dp"
+        android:gravity="center_vertical"
+        android:inputType="none"
         app:layout_constraintTop_toBottomOf="@+id/spiTipoTurno"
-        tools:layout_editor_absoluteX="49dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5" />
+
 
     <EditText
         android:id="@+id/TxtObservaciones"
