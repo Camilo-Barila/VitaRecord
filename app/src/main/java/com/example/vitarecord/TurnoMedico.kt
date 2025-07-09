@@ -76,6 +76,8 @@ class TurnoMedico : AppCompatActivity() {
             println("Paciente: $nombrePaciente")
 
 
+
+
         }
 
 
