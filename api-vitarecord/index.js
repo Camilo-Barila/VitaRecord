@@ -8,6 +8,9 @@ const ProfesionalModel = require('./models/Profesional');
 const especialidadRoutes = require('./routes/especialidad.routes');
 const provinciaRoutes = require('./routes/provincia.routes');
 const horarioRoutes = require('./routes/horarioRoutes');
+const TipoTurno = require('./models/TipoTurno');
+const Turno = require('./models/Turno');
+
 
 const app = express(); // 👈 PRIMERO declarás app
 const PORT = process.env.PORT || 3000;
@@ -211,6 +214,52 @@ app.put('/profesionales/:id', async (req, res) => {
     res.status(500).json({ mensaje: 'Error al actualizar profesional', error: err });
   }
 });
+
+app.get('/tipo-turno', async (req, res) => {
+  try {
+    const tipos = await TipoTurno.find();
+    res.json(tipos);
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al obtener tipos de turno', error: err });
+  }
+});
+
+app.post('/turnos', async (req, res) => {
+  try {
+    const {
+      fechaRegistro,
+      paciente,
+      profesionalId,
+      tipoTurnoId,
+      fechaTurno,
+      horario,
+      observaciones
+    } = req.body;
+
+    if (!fechaRegistro || !paciente || !profesionalId || !tipoTurnoId || !fechaTurno || !horario) {
+      return res.status(400).json({ mensaje: 'Faltan datos obligatorios para el turno' });
+    }
+
+    const nuevoTurno = new Turno({
+      fechaRegistro,
+      paciente,
+      profesionalId,
+      tipoTurnoId,
+      fechaTurno,
+      horario,
+      observaciones
+    });
+
+    await nuevoTurno.save();
+    res.status(201).json({ mensaje: 'Turno guardado correctamente', turno: nuevoTurno });
+
+  } catch (error) {
+    console.error('❌ Error al guardar el turno:', error);
+    res.status(500).json({ mensaje: 'Error del servidor', error: error.message });
+  }
+});
+
+
 
 
 // Modificar usuario
