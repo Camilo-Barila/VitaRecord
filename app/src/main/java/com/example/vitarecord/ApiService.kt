@@ -57,14 +57,19 @@ interface ApiService {
     @PUT("/profesionales/{id}")
     fun modificarProfesional(@Path("id") id: String, @Body profesional: ProfesionalModel): Call<Void>
 
-    @GET("/tipo-turno")
+    @GET("/api/tipo-turno")
     fun obtenerTiposTurno(): Call<List<TipoTurnoModel>>
 
-    @POST("/turnos")
-    fun guardarTurno(@Body turno: TurnoModel): Call<Void>
+    fun guardarTurno(@Body turno: TurnoPostModel): Call<Void>
 
+    @GET("/turnos")
+    fun obtenerTurnos(): Call<List<TurnoModel>>
 
+    @DELETE("/turnos/{id}")
+    fun eliminarTurno(@Path("id") id: String): Call<Void>
 
+    @GET("/turnos/{id}")
+    fun obtenerTurnoPorId(@Path("id") id: String): Call<TurnoModel>
 
 
 }

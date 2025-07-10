@@ -9,6 +9,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.vitarecord.ListadoTurnos
+
+
+
 
 class escritorio : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,7 +62,8 @@ class escritorio : AppCompatActivity() {
 
         val btnListadoTurnos = findViewById<ImageView>(R.id.btnLisTurnos)
         btnListadoTurnos.setOnClickListener {
-            val intent = Intent(this, Listado_turnos::class.java)
+            val intent = Intent(this, ListadoTurnos::class.java)
+
             startActivity(intent)
         }
 

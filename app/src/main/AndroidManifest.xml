@@ -19,7 +19,7 @@
             android:name=".TurnoMedico"
             android:exported="false" />
         <activity
-            android:name=".Listado_turnos"
+            android:name=".ListadoTurnos"
             android:exported="false" />
         <activity
             android:name=".ListadoProfesionales"

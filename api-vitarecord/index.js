@@ -13,6 +13,10 @@ const Turno = require('./models/Turno');
 
 
 const app = express(); // 👈 PRIMERO declarás app
+app.get('/prueba', (req, res) => {
+  res.send('Funciona');
+});
+
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
@@ -47,6 +51,7 @@ app.get('/profesionales/:id', async (req, res) => {
         res.status(500).json({ mensaje: 'Error al obtener profesional', error: err });
     }
 });
+
 
 app.delete('/profesionales/:id', async (req, res) => {
   try {
@@ -215,7 +220,31 @@ app.put('/profesionales/:id', async (req, res) => {
   }
 });
 
-app.get('/tipo-turno', async (req, res) => {
+app.get('/turnos', async (req, res) => {
+  try {
+    const turnos = await Turno.find()
+      .populate('profesionalId')    // Trae todos los campos del profesional
+      .populate('tipoTurnoId');     // Trae todos los campos del tipo de turno
+    res.json(turnos);
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al obtener turnos', error: err });
+  }
+});
+
+app.get('/turnos/:id', async (req, res) => {
+  try {
+    const turno = await Turno.findById(req.params.id)
+      .populate('profesionalId')
+      .populate('tipoTurnoId');
+    if (!turno) return res.status(404).json({ mensaje: 'Turno no encontrado' });
+    res.json(turno);
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al obtener turno', error: err });
+  }
+});
+
+
+app.get('/api/tipo-turno', async (req, res) => {
   try {
     const tipos = await TipoTurno.find();
     res.json(tipos);
@@ -223,6 +252,8 @@ app.get('/tipo-turno', async (req, res) => {
     res.status(500).json({ mensaje: 'Error al obtener tipos de turno', error: err });
   }
 });
+
+
 
 app.post('/turnos', async (req, res) => {
   try {
@@ -256,6 +287,18 @@ app.post('/turnos', async (req, res) => {
   } catch (error) {
     console.error('❌ Error al guardar el turno:', error);
     res.status(500).json({ mensaje: 'Error del servidor', error: error.message });
+  }
+});
+
+app.delete('/turnos/:id', async (req, res) => {
+  try {
+    console.log('Intentando eliminar turno:', req.params.id);
+    const result = await Turno.findByIdAndDelete(req.params.id);
+    if (!result) return res.status(404).json({ mensaje: 'Turno no encontrado' });
+    res.json({ mensaje: 'Turno eliminado correctamente' });
+  } catch (err) {
+    console.error('Error al eliminar turno:', err);
+    res.status(500).json({ mensaje: 'Error al eliminar turno', error: err });
   }
 });
 

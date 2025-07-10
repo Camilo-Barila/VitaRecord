@@ -1,11 +1,27 @@
 package com.example.vitarecord
 
+import com.example.vitarecord.ProfesionalModel
+import com.example.vitarecord.TipoTurnoModel
+
 data class TurnoModel(
-    val fechaRegistro: String,    // Fecha de registro (fecha actual)
-    val paciente: String,          // Nombre y apellido paciente
-    val profesionalId: String,     // Id del profesional seleccionado
-    val tipoTurnoId: String,       // Id del tipo de turno seleccionado
-    val fechaTurno: String,        // Fecha para el turno
-    val horario: String,           // Horario seleccionado (puede ser rango o id según cómo lo manejes)
-    val observaciones: String      // Observaciones del paciente
+    val _id: String? = null,
+    val fechaRegistro: String,
+    val paciente: String,
+    val profesionalId: ProfesionalModel?,
+    val tipoTurnoId: TipoTurnoModel?,
+    val fechaTurno: String,
+    val horario: String,
+    val observaciones: String?
 )
+data class TurnoPostModel(
+    val fechaRegistro: String,
+    val paciente: String,
+    val profesionalId: String,
+    val tipoTurnoId: String,
+    val fechaTurno: String,
+    val horario: String,
+    val observaciones: String?
+)
+
+
+

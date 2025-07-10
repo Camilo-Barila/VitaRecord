@@ -14,6 +14,7 @@ import retrofit2.Callback
 import retrofit2.Response
 import java.text.SimpleDateFormat
 import java.util.*
+import com.example.vitarecord.TurnoPostModel
 
 class TurnoMedico : AppCompatActivity() {
 
@@ -22,16 +23,35 @@ class TurnoMedico : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_turno_medico)
 
-        // -----------------------------
-        // Fecha actual en txtFechaRegistro
-        // -----------------------------
+        val turnoId = intent.getStringExtra("turnoId")
+        if (!turnoId.isNullOrEmpty()) {
+            // Trae los datos del turno desde la API y llénalos en los campos
+            ApiClient.retrofit.obtenerTurnoPorId(turnoId).enqueue(object : Callback<TurnoModel> {
+                override fun onResponse(call: Call<TurnoModel>, response: Response<TurnoModel>) {
+                    if (response.isSuccessful) {
+                        val turno = response.body()
+                        if (turno != null) {
+                            // Ahora llenás los campos de la UI:
+                            findViewById<EditText>(R.id.txtPaciente).setText(turno.paciente)
+                            findViewById<EditText>(R.id.DateFechaTurno).setText(turno.fechaTurno)
+                            findViewById<EditText>(R.id.TxtObservaciones).setText(turno.observaciones ?: "")
+                            // Y lo mismo para los spinners, usando turno.profesionalId, turno.tipoTurnoId y turno.horario
+                            // (¡Te ayudo con eso si lo necesitás!)
+                        }
+                    }
+                }
+                override fun onFailure(call: Call<TurnoModel>, t: Throwable) {
+                    Log.e("EDITAR_TURNO", "Fallo conexión", t)
+                    Toast.makeText(this@TurnoMedico, "Error al cargar turno", Toast.LENGTH_SHORT).show()
+                }
+            })
+        }
+
         val txtFechaRegistro = findViewById<TextView>(R.id.TxtVFechaRegistro)
         val fechaActual = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
         txtFechaRegistro.text = fechaActual
 
-        // -----------------------------
-        // DatePicker para fecha del turno
-        // -----------------------------
+
         val dateEditText = findViewById<EditText>(R.id.DateFechaTurno)
         dateEditText.hint = "Elija la fecha del turno"
         dateEditText.isFocusable = false
@@ -57,9 +77,7 @@ class TurnoMedico : AppCompatActivity() {
             datePicker.show()
         }
 
-        // -----------------------------
-        // Cargar spinner de Profesionales
-        // -----------------------------
+
         val spinnerProfesional = findViewById<Spinner>(R.id.spiProfesional)
         ApiClient.retrofit.obtenerProfesionales().enqueue(object : Callback<List<ProfesionalModel>> {
             override fun onResponse(call: Call<List<ProfesionalModel>>, response: Response<List<ProfesionalModel>>) {
@@ -81,8 +99,7 @@ class TurnoMedico : AppCompatActivity() {
             }
         })
 
-        // -----------------------------
-        // Cargar spinner de TipoTurno
+
         // -----------------------------
         val spinnerTipoTurno = findViewById<Spinner>(R.id.spiTipoTurno)
 
@@ -97,12 +114,12 @@ class TurnoMedico : AppCompatActivity() {
                     val adapter = ArrayAdapter(
                         this@TurnoMedico,
                         android.R.layout.simple_spinner_item,
-                        tipos.map { it.nombre } // Mostrar el campo "nombre"
+                        tipos.map { it.nombre }
                     )
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     spinnerTipoTurno.adapter = adapter
 
-                    spinnerTipoTurno.tag = tipos // ⬅️ Guardás la lista entera
+                    spinnerTipoTurno.tag = tipos
                 } else {
                     Toast.makeText(
                         this@TurnoMedico,
@@ -138,9 +155,10 @@ class TurnoMedico : AppCompatActivity() {
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     spinnerHorarioDisponible.adapter = adapter
 
-                    // Guardamos la lista para obtener el id o lo que necesites luego
+
                     spinnerHorarioDisponible.tag = horarios
                 } else {
+                    Log.e("EDITAR_TURNO", "Código de error: ${response.code()}, errorBody: ${response.errorBody()?.string()}")
                     Toast.makeText(this@TurnoMedico, "Error al cargar horarios", Toast.LENGTH_SHORT).show()
                 }
             }
@@ -152,9 +170,9 @@ class TurnoMedico : AppCompatActivity() {
 
 
 
-        // -----------------------------
+
         // Cancelar y volver
-        // -----------------------------
+
         val btnCancel = findViewById<ImageButton>(R.id.btnCancel3)
         btnCancel.setOnClickListener {
             val intent = Intent(this, escritorio::class.java)
@@ -162,9 +180,9 @@ class TurnoMedico : AppCompatActivity() {
             finish()
         }
 
-        // -----------------------------
-        // GUARDAR TURNO (sólo captura por ahora)
-        // -----------------------------
+
+        // GUARDAR TURNO
+
         val btnGuardar = findViewById<ImageButton>(R.id.btnGuardar)
         btnGuardar.setOnClickListener {
             val txtPaciente = findViewById<EditText>(R.id.txtPaciente)
@@ -204,10 +222,10 @@ class TurnoMedico : AppCompatActivity() {
             val fechaRegistro = findViewById<TextView>(R.id.TxtVFechaRegistro).text.toString()
 
             // Armamos el objeto Turno
-            val turno = TurnoModel(
+            val turno = TurnoPostModel(
                 fechaRegistro = fechaRegistro,
                 paciente = paciente,
-                profesionalId = profesionalSeleccionado._id!!,
+                profesionalId = profesionalSeleccionado._id ?: "",
                 tipoTurnoId = tipoTurnoSeleccionado._id,
                 fechaTurno = fechaTurno,
                 horario = horarioSeleccionado.rango,

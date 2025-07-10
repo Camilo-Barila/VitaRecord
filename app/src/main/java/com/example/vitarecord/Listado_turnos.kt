@@ -1,19 +1,31 @@
 package com.example.vitarecord
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
-import android.widget.ImageButton
-import androidx.activity.enableEdgeToEdge
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import androidx.appcompat.app.AlertDialog
+import android.util.Log
 
-class Listado_turnos : AppCompatActivity() {
+
+
+class ListadoTurnos : AppCompatActivity() {
+
+    private lateinit var tabla: TableLayout
+    private var listaTurnos: List<TurnoModel> = emptyList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_listado_turnos)
 
+        tabla = findViewById(R.id.TblListado)
+
+        cargarTurnos()
 
         val btnCancel = findViewById<ImageButton>(R.id.btnCancel2)
         btnCancel.setOnClickListener {
@@ -21,11 +33,166 @@ class Listado_turnos : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+    }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+    private fun cargarTurnos() {
+        ApiClient.retrofit.obtenerTurnos().enqueue(object : Callback<List<TurnoModel>> {
+            override fun onResponse(call: Call<List<TurnoModel>>, response: Response<List<TurnoModel>>) {
+                if (response.isSuccessful) {
+                    listaTurnos = response.body() ?: emptyList()
+                    mostrarTurnos()
+                } else {
+                    Toast.makeText(this@ListadoTurnos, "Error al obtener turnos", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<List<TurnoModel>>, t: Throwable) {
+                Toast.makeText(this@ListadoTurnos, "Error de conexión: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun mostrarTurnos() {
+
+        tabla.removeAllViews()
+
+        for (turno in listaTurnos) {
+            Log.d("DEBUG_TURNOS", "Paciente: ${turno.paciente} - _id: ${turno._id}")
+            // resto del código...
+        }
+
+        // Encabezado
+        val encabezado = TableRow(this)
+        val colPaciente = TextView(this).apply {
+            text = "Paciente"
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.BLACK)
+            setPadding(10, 10, 10, 10)
+        }
+        val colFecha = TextView(this).apply {
+            text = "Fecha"
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.BLACK)
+            setPadding(10, 10, 10, 10)
+        }
+        val colHorario = TextView(this).apply {
+            text = "Horario"
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.BLACK)
+            setPadding(10, 10, 10, 10)
+        }
+        val colAcciones = TextView(this).apply {
+            text = "Acciones"
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.BLACK)
+            setPadding(10, 10, 10, 10)
+        }
+
+        encabezado.addView(colPaciente)
+        encabezado.addView(colFecha)
+        encabezado.addView(colHorario)
+        encabezado.addView(colAcciones)
+        tabla.addView(encabezado)
+
+        // Cuerpo de la tabla
+        for (turno in listaTurnos) {
+            val fila = TableRow(this)
+
+            val paciente = TextView(this)
+            paciente.text = turno.paciente
+            paciente.setPadding(10, 10, 10, 10)
+            paciente.layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
+
+            val fecha = TextView(this)
+            fecha.text = turno.fechaTurno
+            fecha.setPadding(10, 10, 10, 10)
+            fecha.layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
+
+            val horario = TextView(this)
+            horario.text = turno.horario
+            horario.setPadding(10, 10, 10, 10)
+            horario.layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
+
+// Botones
+            val btnEditar = Button(this).apply {
+                text = "Editar"
+                textSize = 10f
+                setPadding(4, 2, 4, 2)
+                minEms = 3
+                setOnClickListener {
+                    // Toast.makeText(this@ListadoTurnos, "Editar turno: ${turno.paciente}", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@ListadoTurnos, TurnoMedico::class.java)
+                    intent.putExtra("turnoId", turno._id)
+                    startActivity(intent)
+                }
+            }
+
+
+// Botón Eliminar
+            val btnEliminar = Button(this).apply {
+                text = "Eliminar"
+                textSize = 10f
+                setPadding(4, 2, 4, 2)
+                minEms = 3
+                setOnClickListener {
+                    val id = turno._id
+                    if (id.isNullOrEmpty()) {
+                        Toast.makeText(this@ListadoTurnos, "Error: ID de turno vacío", Toast.LENGTH_SHORT).show()
+                        return@setOnClickListener
+                    }
+                    confirmarEliminarTurno(turno)
+                }
+            }
+
+
+
+            val layoutBotones = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(btnEditar)
+                addView(btnEliminar)
+                layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
+            }
+
+            fila.addView(paciente)
+            fila.addView(fecha)
+            fila.addView(horario)
+            fila.addView(layoutBotones)
+            tabla.addView(fila)
         }
     }
+    // Función de confirmación antes de eliminar
+    private fun confirmarEliminarTurno(turno: TurnoModel) {
+        AlertDialog.Builder(this)
+            .setTitle("Eliminar turno")
+            .setMessage("¿Seguro que querés eliminar el turno de ${turno.paciente}?")
+            .setPositiveButton("Sí") { dialog, _ ->
+                eliminarTurno(turno._id ?: "")
+                dialog.dismiss()
+            }
+            .setNegativeButton("No") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+
+    private fun eliminarTurno(turnoId: String) {
+        Log.d("ELIMINAR_TURNO", "Intentando eliminar turno con ID: $turnoId")
+        ApiClient.retrofit.eliminarTurno(turnoId).enqueue(object : Callback<Void> {
+            override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                if (response.isSuccessful) {
+                    Toast.makeText(this@ListadoTurnos, "Turno eliminado", Toast.LENGTH_SHORT).show()
+                    cargarTurnos() // Refresca la lista
+                } else {
+                    Toast.makeText(this@ListadoTurnos, "Error al eliminar", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFailure(call: Call<Void>, t: Throwable) {
+                Toast.makeText(this@ListadoTurnos, "Error de conexión", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
 }
+
