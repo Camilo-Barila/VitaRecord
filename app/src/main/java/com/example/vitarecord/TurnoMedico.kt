@@ -232,25 +232,41 @@ class TurnoMedico : AppCompatActivity() {
                 observaciones = observaciones
             )
 
-            // Aquí deberías llamar al endpoint POST para guardar el turno en tu backend
-            ApiClient.retrofit.guardarTurno(turno).enqueue(object : Callback<Void> {
-                override fun onResponse(call: Call<Void>, response: Response<Void>) {
 
-                    Log.e("API_ERROR", "Código: ${response.code()} - Body: ${response.errorBody()?.string()}")
-
-                    if (response.isSuccessful) {
-                        Toast.makeText(this@TurnoMedico, "Turno guardado con éxito", Toast.LENGTH_SHORT).show()
-                        // Opcional: volver a la pantalla anterior o limpiar campos
-                        finish()
-                    } else {
-                        Toast.makeText(this@TurnoMedico, "Error al guardar turno: ${response.code()}", Toast.LENGTH_SHORT).show()
+            val turnoId = intent.getStringExtra("turnoId")
+            if (!turnoId.isNullOrEmpty()) {
+                // Está editando (PUT)
+                ApiClient.retrofit.modificarTurno(turnoId, turno).enqueue(object : Callback<Void> {
+                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                        Log.e("API_ERROR", "Código: ${response.code()} - Body: ${response.errorBody()?.string()}")
+                        if (response.isSuccessful) {
+                            Toast.makeText(this@TurnoMedico, "Turno actualizado con éxito", Toast.LENGTH_SHORT).show()
+                            finish()
+                        } else {
+                            Toast.makeText(this@TurnoMedico, "Error al actualizar turno: ${response.code()}", Toast.LENGTH_SHORT).show()
+                        }
                     }
-                }
-
-                override fun onFailure(call: Call<Void>, t: Throwable) {
-                    Toast.makeText(this@TurnoMedico, "Error de conexión al guardar turno", Toast.LENGTH_SHORT).show()
-                }
-            })
+                    override fun onFailure(call: Call<Void>, t: Throwable) {
+                        Toast.makeText(this@TurnoMedico, "Error de conexión al actualizar turno", Toast.LENGTH_SHORT).show()
+                    }
+                })
+            } else {
+                // Está creando (POST)
+                ApiClient.retrofit.guardarTurno(turno).enqueue(object : Callback<Void> {
+                    override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                        Log.e("API_ERROR", "Código: ${response.code()} - Body: ${response.errorBody()?.string()}")
+                        if (response.isSuccessful) {
+                            Toast.makeText(this@TurnoMedico, "Turno guardado con éxito", Toast.LENGTH_SHORT).show()
+                            finish()
+                        } else {
+                            Toast.makeText(this@TurnoMedico, "Error al guardar turno: ${response.code()}", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    override fun onFailure(call: Call<Void>, t: Throwable) {
+                        Toast.makeText(this@TurnoMedico, "Error de conexión al guardar turno", Toast.LENGTH_SHORT).show()
+                    }
+                })
+            }
 
             // Para debug
             println("Turno a guardar: $turno")

@@ -60,16 +60,22 @@ interface ApiService {
     @GET("/api/tipo-turno")
     fun obtenerTiposTurno(): Call<List<TipoTurnoModel>>
 
+    @POST("/api/turnos")
     fun guardarTurno(@Body turno: TurnoPostModel): Call<Void>
 
-    @GET("/turnos")
+    @GET("/api/turnos")
     fun obtenerTurnos(): Call<List<TurnoModel>>
 
-    @DELETE("/turnos/{id}")
+    @DELETE("/api/turnos/{id}")
     fun eliminarTurno(@Path("id") id: String): Call<Void>
 
-    @GET("/turnos/{id}")
+    @GET("/api/turnos/{id}")
     fun obtenerTurnoPorId(@Path("id") id: String): Call<TurnoModel>
+
+    @PUT("/api/turnos/{id}")
+    fun modificarTurno(@Path("id") id: String, @Body turno: TurnoPostModel): Call<Void>
+
+
 
 
 }
