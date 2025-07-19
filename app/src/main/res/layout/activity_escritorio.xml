@@ -1,47 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- android:background="@drawable/v870_tang_29" -->
+<!-- android:backgroundTint="#4FFFFFFF" -->
+<!-- android:backgroundTintMode="screen" -->
+
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/material_dynamic_primary60"
-    android:backgroundTint="#4FFFFFFF"
-    android:backgroundTintMode="screen"
+
     tools:context=".escritorio">
+
+    <ImageView
+        android:id="@+id/backgroundImage"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="1.0"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fondo_p_r_photoshop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
     <TextView
         android:id="@+id/textTitulo4"
         android:layout_width="125dp"
-        android:layout_height="62dp"
+        android:layout_height="72dp"
         android:layout_marginStart="252dp"
         android:layout_marginTop="428dp"
         android:fontFamily="sans-serif-medium"
         android:letterSpacing="0.05"
         android:text="Listado de Turnos"
         android:textAlignment="center"
-        android:textColor="@android:color/black"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView8" />
+        app:layout_constraintTop_toBottomOf="@+id/textView8"
+        android:background="@drawable/fondo_titulo"
+        android:elevation="4dp"
+        android:padding="4dp"
+        android:textColor="#1F66AF"
+        />
 
     <TextView
         android:id="@+id/textTitulo3"
         android:layout_width="137dp"
-        android:layout_height="62dp"
+        android:layout_height="72dp"
         android:layout_marginStart="44dp"
         android:layout_marginTop="428dp"
         android:fontFamily="sans-serif-medium"
         android:letterSpacing="0.05"
         android:text="Registrar Turno"
         android:textAlignment="center"
-        android:textColor="@android:color/black"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView8" />
+        app:layout_constraintTop_toBottomOf="@+id/textView8"
+        android:background="@drawable/fondo_titulo"
+        android:elevation="4dp"
+        android:padding="8dp"
+        android:textColor="#1F66AF"
+        />
 
     <TextView
         android:id="@+id/textTitulo2"
@@ -52,13 +76,17 @@
         android:letterSpacing="0.05"
         android:text="Listado de Médicos"
         android:textAlignment="center"
-        android:textColor="@android:color/black"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.818"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView8" />
+        app:layout_constraintTop_toBottomOf="@+id/textView8"
+        android:background="@drawable/fondo_titulo"
+        android:elevation="4dp"
+        android:padding="8dp"
+        android:textColor="#1F66AF"
+        />
 
     <ImageView
         android:id="@+id/btnLisTurnos"
@@ -105,7 +133,7 @@
         android:text="@string/app_name"
         android:textAlignment="center"
         android:textColor="@color/white"
-        android:textSize="34sp"
+        android:textSize="38sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -144,7 +172,7 @@
         android:padding="12dp"
         android:text="Cerrar sesión"
         android:textColor="@android:color/white"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -153,14 +181,17 @@
     <TextView
         android:id="@+id/textTitulo1"
         android:layout_width="137dp"
-        android:layout_height="62dp"
+        android:layout_height="72dp"
         android:layout_marginStart="44dp"
         android:layout_marginTop="184dp"
+        android:background="@drawable/fondo_titulo"
+        android:elevation="4dp"
         android:fontFamily="sans-serif-medium"
         android:letterSpacing="0.05"
+        android:padding="8dp"
         android:text="Registrar Médico"
         android:textAlignment="center"
-        android:textColor="@android:color/black"
+        android:textColor="#1F66AF"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"

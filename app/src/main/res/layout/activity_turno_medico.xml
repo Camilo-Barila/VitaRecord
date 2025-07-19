@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- android:background="@color/material_dynamic_primary60"
+    android:backgroundTint="#4FFFFFFF"
+    android:backgroundTintMode="screen" -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/material_dynamic_primary60"
-    android:backgroundTint="#4FFFFFFF"
-    android:backgroundTintMode="screen"
+
+    android:background="#16AAAF"
     tools:context=".TurnoMedico">
 
     <TextView
@@ -56,55 +59,60 @@
         android:layout_width="312dp"
         android:layout_height="35dp"
         android:layout_marginTop="8dp"
-        android:background="@color/white"
-        android:backgroundTint="@color/white"
-        android:backgroundTintMode="add"
+        android:background="@drawable/spinner_background"
+        android:spinnerMode="dropdown"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.484"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtPaciente" />
+
 
     <Spinner
         android:id="@+id/spiTipoTurno"
         android:layout_width="312dp"
         android:layout_height="35dp"
         android:layout_marginTop="9dp"
-        android:background="@color/white"
-        android:backgroundTint="@color/white"
-        android:backgroundTintMode="add"
+        android:background="@drawable/spinner_background"
+        android:spinnerMode="dropdown"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/spiProfesional" />
+
+
+
 
     <Spinner
         android:id="@+id/spiHorarioDisponible"
         android:layout_width="312dp"
         android:layout_height="35dp"
         android:layout_marginTop="12dp"
-        android:background="@color/white"
-        android:backgroundTint="@color/white"
-        android:backgroundTintMode="add"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.515"
+        android:spinnerMode="dropdown"
+        android:background="@drawable/spinner_background"
+
+        app:layout_constraintTop_toBottomOf="@+id/DateFechaTurno"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/DateFechaTurno" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5" />
+
+
 
     <EditText
         android:id="@+id/txtPaciente"
-        android:layout_width="307dp"
+        android:layout_width="312dp"
         android:layout_height="35dp"
         android:layout_marginTop="24dp"
         android:background="#FDFDFD"
         android:ems="10"
         android:fontFamily="sans-serif"
-        android:hint="*Paciente"
+        android:hint="* Nombre del Paciente"
+        android:textColorHint="#8A8A8A"
         android:inputType="text"
         android:textColor="#000000"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.515"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/TxtVFechaRegistro" />
 
@@ -131,12 +139,12 @@
         android:gravity="center"
         android:text="Fecha Registro"
         android:textColor="@color/white"
-        android:textSize="16sp"
+        android:textSize="22sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@+id/textView11"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"/>
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView11" />
 
 
     <EditText
@@ -145,27 +153,36 @@
         android:layout_height="40dp"
         android:layout_marginTop="16dp"
         android:background="@drawable/bg_fecha_turno"
-        android:hint="Elija la fecha del turno"
+        android:gravity="center_vertical"
+        android:hint="Fecha disponible"
+        android:textColorHint="#8A8A8A"
+        android:inputType="none"
+        android:padding="10dp"
         android:textColor="#000000"
         android:textSize="16sp"
-        android:padding="10dp"
-        android:gravity="center_vertical"
-        android:inputType="none"
-        app:layout_constraintTop_toBottomOf="@+id/spiTipoTurno"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5" />
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spiTipoTurno" />
 
 
     <EditText
         android:id="@+id/TxtObservaciones"
-        android:layout_width="311dp"
+        android:layout_width="312dp"
         android:layout_height="199dp"
         android:layout_marginTop="12dp"
-        android:ems="10"
-        android:gravity="start|top"
+        android:background="#FFFFFF"
         android:hint="Observaciones"
+        android:textColorHint="#8A8A8A"
         android:inputType="textMultiLine"
+        android:gravity="start|top"
+        android:padding="10dp"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif"
         app:layout_constraintTop_toBottomOf="@+id/spiHorarioDisponible"
-        tools:layout_editor_absoluteX="49dp" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

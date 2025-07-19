@@ -2,6 +2,7 @@ package com.example.vitarecord
 
 import android.app.DatePickerDialog
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.widget.*
@@ -53,7 +54,7 @@ class TurnoMedico : AppCompatActivity() {
 
 
         val dateEditText = findViewById<EditText>(R.id.DateFechaTurno)
-        dateEditText.hint = "Elija la fecha del turno"
+
         dateEditText.isFocusable = false
         dateEditText.isClickable = true
 
@@ -83,13 +84,18 @@ class TurnoMedico : AppCompatActivity() {
             override fun onResponse(call: Call<List<ProfesionalModel>>, response: Response<List<ProfesionalModel>>) {
                 if (response.isSuccessful) {
                     val profesionales = response.body() ?: emptyList()
+
+                    val nombres = mutableListOf("* Nombre del Profesional Disponible")
+                    nombres.addAll(profesionales.map { "${it.nombre} ${it.apellido}" })
+
                     val adapter = ArrayAdapter(
                         this@TurnoMedico,
                         android.R.layout.simple_spinner_item,
-                        profesionales.map { "${it.nombre} ${it.apellido}" }
+                        nombres
                     )
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     spinnerProfesional.adapter = adapter
+
                     spinnerProfesional.tag = profesionales
                 }
             }
@@ -111,11 +117,15 @@ class TurnoMedico : AppCompatActivity() {
                 if (response.isSuccessful) {
                     val tipos = response.body() ?: emptyList()
 
+                    val nombresTipos = mutableListOf("* Tipo de Turno")
+                    nombresTipos.addAll(tipos.map { it.nombre })
+
                     val adapter = ArrayAdapter(
                         this@TurnoMedico,
                         android.R.layout.simple_spinner_item,
-                        tipos.map { it.nombre }
+                        nombresTipos
                     )
+
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     spinnerTipoTurno.adapter = adapter
 
@@ -147,11 +157,15 @@ class TurnoMedico : AppCompatActivity() {
                 if (response.isSuccessful) {
                     val horarios = response.body() ?: emptyList()
 
+                    val rangosHorarios = mutableListOf("* Horarios disponibles")
+                    rangosHorarios.addAll(horarios.map { it.rango })
+
                     val adapter = ArrayAdapter(
                         this@TurnoMedico,
                         android.R.layout.simple_spinner_item,
-                        horarios.map { it.rango } // Mostrar el campo rango
+                        rangosHorarios
                     )
+
                     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                     spinnerHorarioDisponible.adapter = adapter
 
@@ -198,25 +212,40 @@ class TurnoMedico : AppCompatActivity() {
             }
 
             val listaProfesionales = spinnerProfesional.tag as? List<ProfesionalModel>
-            val profesionalSeleccionado = listaProfesionales?.get(spinnerProfesional.selectedItemPosition)
-            if (profesionalSeleccionado == null) {
-                Toast.makeText(this, "Seleccione un profesional", Toast.LENGTH_SHORT).show()
+            val posicionProfesional = spinnerProfesional.selectedItemPosition
+            if (posicionProfesional == 0 || listaProfesionales == null || posicionProfesional - 1 >= listaProfesionales.size) {
+                Toast.makeText(this, "Seleccione un profesional válido", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            val profesionalSeleccionado = listaProfesionales[posicionProfesional - 1]
+
 
             val listaTiposTurno = spinnerTipoTurno.tag as? List<TipoTurnoModel>
-            val tipoTurnoSeleccionado = listaTiposTurno?.get(spinnerTipoTurno.selectedItemPosition)
+
+            val posicionTipo = spinnerTipoTurno.selectedItemPosition
+            if (posicionTipo == 0 || listaTiposTurno == null || posicionTipo - 1 >= listaTiposTurno.size) {
+                Toast.makeText(this, "Seleccione un tipo de turno válido", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val tipoTurnoSeleccionado = listaTiposTurno[posicionTipo - 1]
+
+
+
             if (tipoTurnoSeleccionado == null) {
                 Toast.makeText(this, "Seleccione un tipo de turno", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             val listaHorarios = spinnerHorarioDisponible.tag as? List<HorarioAtencion>
-            val horarioSeleccionado = listaHorarios?.get(spinnerHorarioDisponible.selectedItemPosition)
-            if (horarioSeleccionado == null) {
-                Toast.makeText(this, "Seleccione un horario disponible", Toast.LENGTH_SHORT).show()
+
+
+            val posicionHorario = spinnerHorarioDisponible.selectedItemPosition
+            if (posicionHorario == 0 || listaHorarios == null || posicionHorario - 1 >= listaHorarios.size) {
+                Toast.makeText(this, "Seleccione un horario válido", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            val horarioSeleccionado = listaHorarios[posicionHorario - 1]
+
 
             // Fecha de registro actual del TextView (txtFechaRegistro)
             val fechaRegistro = findViewById<TextView>(R.id.TxtVFechaRegistro).text.toString()

@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/material_dynamic_primary60"
+    android:background="#16AAAF"
     tools:context=".ListadoTurnos">
 
     <!-- Título -->
@@ -67,7 +67,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:stretchColumns="*"
-            android:background="@color/white"
+            android:background="#f2f2f2"
             android:padding="10dp"/>
     </ScrollView>
 
@@ -76,13 +76,15 @@
         android:id="@+id/btnCancel2"
         android:layout_width="70dp"
         android:layout_height="70dp"
-        android:background="?android:attr/selectableItemBackground"
-        android:scaleType="centerCrop"
+        android:background="@drawable/bg_round_white"
+        android:scaleType="centerInside"
+        android:padding="16dp"
         android:contentDescription="Volver"
         app:srcCompat="@drawable/resource_return"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginBottom="24dp"/>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
