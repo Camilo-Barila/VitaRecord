@@ -33,6 +33,29 @@ class ListadoTurnos : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+
+        val etBuscarApellido = findViewById<EditText>(R.id.etBuscarApellido)
+        val btnBuscar = findViewById<ImageButton>(R.id.btnBuscar2)
+
+        btnBuscar.setOnClickListener {
+            val apellidoBuscado = etBuscarApellido.text.toString().trim()
+
+            if (apellidoBuscado.isEmpty()) {
+                // Si está vacío, mostrar todos los turnos
+                mostrarTurnos()
+            } else {
+                // Filtrar los turnos por apellido del profesional
+                val turnosFiltrados = listaTurnos.filter {
+                    val nombre = it.profesionalId?.nombre ?: ""
+                    val apellido = it.profesionalId?.apellido ?: ""
+                    (nombre + " " + apellido).contains(apellidoBuscado, ignoreCase = true)
+                }
+
+                mostrarTurnos(turnosFiltrados)
+            }
+        }
+
+
     }
 
     private fun cargarTurnos() {
@@ -52,19 +75,19 @@ class ListadoTurnos : AppCompatActivity() {
         })
     }
 
-    private fun mostrarTurnos() {
+    private fun mostrarTurnos(turnos: List<TurnoModel> = listaTurnos) {
 
         tabla.removeAllViews()
 
-        for (turno in listaTurnos) {
+        for (turno in turnos) {
             Log.d("DEBUG_TURNOS", "Paciente: ${turno.paciente} - _id: ${turno._id}")
             // resto del código...
         }
 
         // Encabezado
         val encabezado = TableRow(this)
-        val colPaciente = TextView(this).apply {
-            text = "Paciente"
+        val colProfesional = TextView(this).apply {
+            text = "Profesional"
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.BLACK)
             setPadding(10, 10, 10, 10)
@@ -88,20 +111,22 @@ class ListadoTurnos : AppCompatActivity() {
             setPadding(10, 10, 10, 10)
         }
 
-        encabezado.addView(colPaciente)
+        encabezado.addView(colProfesional)
         encabezado.addView(colFecha)
         encabezado.addView(colHorario)
         encabezado.addView(colAcciones)
         tabla.addView(encabezado)
 
         // Cuerpo de la tabla
-        for (turno in listaTurnos) {
+        for (turno in turnos) {
             val fila = TableRow(this)
 
-            val paciente = TextView(this)
-            paciente.text = turno.paciente
-            paciente.setPadding(10, 10, 10, 10)
-            paciente.layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
+            val profesional = TextView(this)
+            val nombreProfesional = "${turno.profesionalId?.nombre} ${turno.profesionalId?.apellido}"
+            profesional.text = nombreProfesional
+            profesional.setPadding(10, 10, 10, 10)
+            profesional.layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
+            fila.addView(profesional)
 
             val fecha = TextView(this)
             fecha.text = turno.fechaTurno
@@ -153,7 +178,7 @@ class ListadoTurnos : AppCompatActivity() {
                 layoutParams = TableRow.LayoutParams(0, TableRow.LayoutParams.WRAP_CONTENT, 1f)
             }
 
-            fila.addView(paciente)
+
             fila.addView(fecha)
             fila.addView(horario)
             fila.addView(layoutBotones)

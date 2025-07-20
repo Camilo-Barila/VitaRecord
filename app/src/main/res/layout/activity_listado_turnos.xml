@@ -24,17 +24,21 @@
         android:layout_marginTop="16dp"/>
 
     <!-- Spinner y buscar -->
-    <Spinner
-        android:id="@+id/spiProfesional"
+    <EditText
+        android:id="@+id/etBuscarApellido"
         android:layout_width="0dp"
         android:layout_height="35dp"
+        android:hint="Buscar por apellido"
         android:background="@color/white"
+        android:padding="8dp"
+        android:inputType="text"
         app:layout_constraintTop_toBottomOf="@id/textView10"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/btnBuscar2"
         android:layout_marginTop="20dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="8dp"/>
+
 
     <ImageButton
         android:id="@+id/btnBuscar2"
@@ -55,7 +59,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/spiProfesional"
+        app:layout_constraintTop_toBottomOf="@id/btnBuscar2"
         app:layout_constraintBottom_toTopOf="@id/btnCancel2"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
