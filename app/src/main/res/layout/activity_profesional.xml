@@ -5,9 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/material_dynamic_primary60"
-    android:backgroundTint="#4FFFFFFF"
-    android:backgroundTintMode="screen"
+    android:background="#16AAAF"
     tools:context=".Profesional">
 
     <EditText

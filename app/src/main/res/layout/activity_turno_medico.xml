@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!-- android:background="@color/material_dynamic_primary60"
-    android:backgroundTint="#4FFFFFFF"
-    android:backgroundTintMode="screen" -->
+
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
