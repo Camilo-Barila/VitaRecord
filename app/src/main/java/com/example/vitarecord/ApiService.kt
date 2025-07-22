@@ -7,6 +7,7 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.PUT
 import retrofit2.http.DELETE
+import retrofit2.http.Query
 
 
 
@@ -64,7 +65,9 @@ interface ApiService {
     fun guardarTurno(@Body turno: TurnoPostModel): Call<Void>
 
     @GET("/api/turnos")
-    fun obtenerTurnos(): Call<List<TurnoModel>>
+    fun obtenerTurnos(@Query("usuarioId") usuarioId: String): Call<List<TurnoModel>>
+
+
 
     @DELETE("/api/turnos/{id}")
     fun eliminarTurno(@Path("id") id: String): Call<Void>

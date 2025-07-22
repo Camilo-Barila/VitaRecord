@@ -3,10 +3,31 @@ const express = require('express');
 const router = express.Router();
 const Turno = require('../models/Turno');
 
-// GET /api/turnos
+router.get('/:id', async (req, res) => {
+  try {
+    const turno = await Turno.findById(req.params.id)
+      .populate('profesionalId')
+      .populate('tipoTurnoId');
+    if (!turno) {
+      return res.status(404).json({ mensaje: 'Turno no encontrado' });
+    }
+    res.json(turno);
+  } catch (err) {
+    res.status(500).json({ mensaje: 'Error al obtener turno', error: err });
+  }
+});
+
+
+
+
+// GET /api/turnos/:id
 router.get('/', async (req, res) => {
   try {
-    const turnos = await Turno.find({ activo: true })
+    const { usuarioId } = req.query;
+    if (!usuarioId) {
+      return res.status(400).json({ mensaje: 'Falta el id de usuario' });
+    }
+    const turnos = await Turno.find({ activo: true, usuarioId })
       .populate('profesionalId')
       .populate('tipoTurnoId');
     res.json(turnos);
@@ -15,34 +36,22 @@ router.get('/', async (req, res) => {
   }
 });
 
-// GET /api/turnos/:id
-router.get('/:id', async (req, res) => {
-  try {
-    const turno = await Turno.findById(req.params.id)
-      .populate('profesionalId')
-      .populate('tipoTurnoId');
-    if (!turno) return res.status(404).json({ mensaje: 'Turno no encontrado' });
-    res.json(turno);
-  } catch (err) {
-    res.status(500).json({ mensaje: 'Error al obtener turno', error: err });
-  }
-});
-
 // POST /api/turnos
 router.post('/', async (req, res) => {
+console.log("REQ BODY TURNO:", req.body);
   try {
     const {
       fechaRegistro, paciente, profesionalId,
-      tipoTurnoId, fechaTurno, horario, observaciones
+      tipoTurnoId, fechaTurno, horario, observaciones, usuarioId
     } = req.body;
 
-    if (!fechaRegistro || !paciente || !profesionalId || !tipoTurnoId || !fechaTurno || !horario) {
+    if (!fechaRegistro || !paciente || !profesionalId || !tipoTurnoId || !fechaTurno || !horario || !usuarioId) {
       return res.status(400).json({ mensaje: 'Faltan datos obligatorios para el turno' });
     }
 
     const nuevoTurno = new Turno({
       fechaRegistro, paciente, profesionalId,
-      tipoTurnoId, fechaTurno, horario, observaciones
+      tipoTurnoId, fechaTurno, horario, observaciones, usuarioId
     });
 
     await nuevoTurno.save();

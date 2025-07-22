@@ -32,7 +32,8 @@ class escritorio : AppCompatActivity() {
         }
 
         //no borrar-  val idUsuario = intent.getStringExtra("ID") ?: ""
-        val idUsuario = intent.getStringExtra("usuarioId") ?: ""
+        val prefs = getSharedPreferences("mis_prefs", MODE_PRIVATE)
+        val idUsuario = prefs.getString("usuarioId", null)
 
         val imageButton = findViewById<ImageButton>(R.id.imageButton2)
         imageButton.setOnClickListener {
@@ -74,7 +75,7 @@ class escritorio : AppCompatActivity() {
 
     private fun cerrarSesion() {
         // Limpiamos las SharedPreferences o donde guardes la sesión
-        val prefs = getSharedPreferences("miAppPrefs", MODE_PRIVATE)
+        val prefs = getSharedPreferences("mis_prefs", MODE_PRIVATE)
         prefs.edit().clear().apply()
 
         // Regresamos a LoginActivity (cambia por la actividad de login que tengas)

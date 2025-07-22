@@ -34,6 +34,8 @@ class ListadoTurnos : AppCompatActivity() {
             finish()
         }
 
+
+
         val etBuscarApellido = findViewById<EditText>(R.id.etBuscarApellido)
         val btnBuscar = findViewById<ImageButton>(R.id.btnBuscar2)
 
@@ -59,7 +61,15 @@ class ListadoTurnos : AppCompatActivity() {
     }
 
     private fun cargarTurnos() {
-        ApiClient.retrofit.obtenerTurnos().enqueue(object : Callback<List<TurnoModel>> {
+        val prefs = getSharedPreferences("mis_prefs", MODE_PRIVATE)
+        val usuarioId = prefs.getString("usuarioId", null)
+
+        if (usuarioId == null) {
+            Toast.makeText(this, "Error: usuario no logueado", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        ApiClient.retrofit.obtenerTurnos(usuarioId).enqueue(object : Callback<List<TurnoModel>> {
             override fun onResponse(call: Call<List<TurnoModel>>, response: Response<List<TurnoModel>>) {
                 if (response.isSuccessful) {
                     listaTurnos = response.body() ?: emptyList()

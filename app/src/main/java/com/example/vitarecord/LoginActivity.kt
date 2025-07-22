@@ -57,7 +57,7 @@ class LoginActivity : AppCompatActivity() {
                     val loginResponse=response.body()!!
                     val Id = loginResponse.Id
 
-                    val sharedPreferences = getSharedPreferences("VitaPrefs", MODE_PRIVATE)
+                    val sharedPreferences = getSharedPreferences("mis_prefs", MODE_PRIVATE)
                     sharedPreferences.edit().putString("usuarioId", Id).apply()
 
                     Toast.makeText(this@LoginActivity, "Login exitoso", Toast.LENGTH_SHORT).show()

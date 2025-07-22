@@ -21,7 +21,8 @@ data class TurnoPostModel(
     val tipoTurnoId: String,
     val fechaTurno: String,
     val horario: String,
-    val observaciones: String?
+    val observaciones: String?,
+    val usuarioId: String
 )
 
 

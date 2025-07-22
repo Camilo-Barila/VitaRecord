@@ -15,22 +15,26 @@ class ActualizacionActivity : AppCompatActivity() {
 
     private var usuarioId: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {//Chequea si recibe un ID de usuario (si viene de editar). Si es así, carga los datos actuales de ese usuario.
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_actualizacion)
 
-        // Recupera el ID si viene de otra pantalla (edición)
         usuarioId = intent.getStringExtra("usuarioId")
-        Log.d("VitaRecord", "ID de usuario recibido: $usuarioId")
-        if (usuarioId != null) {
-            cargarDatosUsuario(usuarioId!!)
+        if (usuarioId == null) {
+            val prefs = getSharedPreferences("mis_prefs", MODE_PRIVATE)
+            usuarioId = prefs.getString("usuarioId", null)
         }
 
         val btnRegistrar = findViewById<Button>(R.id.btnConfirmarRegistro3)
-        btnRegistrar.setOnClickListener {
-            if (usuarioId != null) {
+        if (usuarioId != null) {
+            Log.d("VitaRecord", "ID de usuario final: $usuarioId")
+            cargarDatosUsuario(usuarioId!!)
+            btnRegistrar.setOnClickListener {
                 modificarUsuario(usuarioId!!)
-            } else {
+            }
+        } else {
+            // Solo para registro
+            btnRegistrar.setOnClickListener {
                 registrarUsuario()
             }
         }
@@ -102,6 +106,8 @@ class ActualizacionActivity : AppCompatActivity() {
             .enqueue(object : Callback<RegistroResponse> {
                 override fun onResponse(call: Call<RegistroResponse>, response: Response<RegistroResponse>) {
                     if (response.isSuccessful) {
+                        val prefs = getSharedPreferences("mis_prefs", MODE_PRIVATE)
+                        prefs.edit().putString("usuarioId", usuarioId).apply()
                         Toast.makeText(this@ActualizacionActivity, "¡Usuario modificado!", Toast.LENGTH_SHORT).show()
                         finish()
                     } else {

@@ -251,6 +251,14 @@ class TurnoMedico : AppCompatActivity() {
             val fechaRegistro = findViewById<TextView>(R.id.TxtVFechaRegistro).text.toString()
 
             // Armamos el objeto Turno
+            val prefs = getSharedPreferences("mis_prefs", MODE_PRIVATE)
+            val usuarioId = prefs.getString("usuarioId", null)
+
+            if (usuarioId == null) {
+                Toast.makeText(this, "Error: usuario no logueado", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val turno = TurnoPostModel(
                 fechaRegistro = fechaRegistro,
                 paciente = paciente,
@@ -258,7 +266,8 @@ class TurnoMedico : AppCompatActivity() {
                 tipoTurnoId = tipoTurnoSeleccionado._id,
                 fechaTurno = fechaTurno,
                 horario = horarioSeleccionado.rango,
-                observaciones = observaciones
+                observaciones = observaciones,
+                usuarioId = usuarioId // <-- nuevo campo
             )
 
 
