@@ -79,7 +79,9 @@ class ListadoTurnos : AppCompatActivity() {
 
         tabla.removeAllViews()
 
-        for (turno in turnos) {
+        val turnosActivos = turnos.filter { it.activo != false }
+
+        for (turno in turnosActivos) {
             Log.d("DEBUG_TURNOS", "Paciente: ${turno.paciente} - _id: ${turno._id}")
             // resto del código...
         }
@@ -118,7 +120,7 @@ class ListadoTurnos : AppCompatActivity() {
         tabla.addView(encabezado)
 
         // Cuerpo de la tabla
-        for (turno in turnos) {
+        for (turno in turnosActivos) {
             val fila = TableRow(this)
 
             val profesional = TextView(this)
@@ -141,11 +143,12 @@ class ListadoTurnos : AppCompatActivity() {
 // Botones
             val btnEditar = Button(this).apply {
                 text = "Editar"
-                textSize = 10f
-                setPadding(4, 2, 4, 2)
-                minEms = 3
+                textSize = 16f               // Texto más grande
+                setPadding(20, 12, 20, 12)  // Más espacio interno (izquierda, arriba, derecha, abajo)
+                minEms = 5                  // Mínimo ancho (cantidad de letras "M" ancho)
+                setBackgroundColor(Color.parseColor("#2196F3"))  // Azul
+                setTextColor(Color.WHITE)   // Texto blanco
                 setOnClickListener {
-                    // Toast.makeText(this@ListadoTurnos, "Editar turno: ${turno.paciente}", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this@ListadoTurnos, TurnoMedico::class.java)
                     intent.putExtra("turnoId", turno._id)
                     startActivity(intent)
@@ -156,9 +159,11 @@ class ListadoTurnos : AppCompatActivity() {
 // Botón Eliminar
             val btnEliminar = Button(this).apply {
                 text = "Eliminar"
-                textSize = 10f
-                setPadding(4, 2, 4, 2)
-                minEms = 3
+                textSize = 16f
+                setPadding(20, 12, 20, 12)
+                minEms = 5
+                setBackgroundColor(Color.parseColor("#F44336"))  // Rojo
+                setTextColor(Color.WHITE)
                 setOnClickListener {
                     val id = turno._id
                     if (id.isNullOrEmpty()) {

@@ -7,7 +7,8 @@ const TurnoSchema = new mongoose.Schema({
   tipoTurnoId: { type: mongoose.Schema.Types.ObjectId, ref: 'TipoTurno' },
   fechaTurno: { type: String, required: true },
   horario: { type: String, required: true },
-  observaciones: { type: String }
+  observaciones: { type: String },
+  activo: { type: Boolean, default: true }
 });
 
 module.exports = mongoose.model('Turno', TurnoSchema, 'Turno');

@@ -123,6 +123,7 @@ class ActualizacionActivity : AppCompatActivity() {
         val email = findViewById<EditText>(R.id.txtEmail).text.toString()
         val usuario = findViewById<EditText>(R.id.txtNombreUsuario2).text.toString()
         val clave = findViewById<EditText>(R.id.txtContraseña2).text.toString()
+        val confirmarClave = findViewById<EditText>(R.id.txtConfirmarContraseña).text.toString()
 
         // Validaciones (igual que antes)
         if (nombre.isEmpty() || apellido.isEmpty() || dni.isEmpty() || email.isEmpty() || usuario.isEmpty() || clave.isEmpty()) {
@@ -152,6 +153,11 @@ class ActualizacionActivity : AppCompatActivity() {
 
         if (clave.length < 4) {
             Toast.makeText(this, "La contraseña debe tener al menos 4 caracteres", Toast.LENGTH_SHORT).show()
+            return null
+        }
+
+        if (clave != confirmarClave) {
+            Toast.makeText(this, "La contraseña y su confirmación no coinciden", Toast.LENGTH_SHORT).show()
             return null
         }
 

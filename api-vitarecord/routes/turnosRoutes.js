@@ -6,7 +6,7 @@ const Turno = require('../models/Turno');
 // GET /api/turnos
 router.get('/', async (req, res) => {
   try {
-    const turnos = await Turno.find()
+    const turnos = await Turno.find({ activo: true })
       .populate('profesionalId')
       .populate('tipoTurnoId');
     res.json(turnos);
@@ -63,15 +63,24 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/turnos/:id
+// DELETE /api/turnos/:id (borrado lógico)
 router.delete('/:id', async (req, res) => {
   try {
-    const result = await Turno.findByIdAndDelete(req.params.id);
-    if (!result) return res.status(404).json({ mensaje: 'Turno no encontrado' });
-    res.json({ mensaje: 'Turno eliminado correctamente' });
+    const turnoDesactivado = await Turno.findByIdAndUpdate(
+      req.params.id,
+      { activo: false },
+      { new: true }
+    );
+
+    if (!turnoDesactivado) {
+      return res.status(404).json({ mensaje: 'Turno no encontrado' });
+    }
+
+    res.json({ mensaje: 'Turno desactivado correctamente', turno: turnoDesactivado });
   } catch (err) {
-    res.status(500).json({ mensaje: 'Error al eliminar turno', error: err });
+    res.status(500).json({ mensaje: 'Error al desactivar turno', error: err });
   }
 });
+
 
 module.exports = router;
