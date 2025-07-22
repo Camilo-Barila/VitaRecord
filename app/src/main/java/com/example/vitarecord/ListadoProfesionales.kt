@@ -105,6 +105,7 @@ class ListadoProfesionales : AppCompatActivity() {
         val filtroLoc = spinnerLocalidad.selectedItem.toString()
 
         val filtrados = listaProfesionales.filter {
+            it.activo == true &&
             (filtroEsp == "Filtrar por especialidad" || it.especialidad == filtroEsp) &&
                     (filtroProv == "Filtrar por provincia" || it.provincia == filtroProv) &&
                     (filtroLoc == "Filtrar por localidad" || it.localidad == filtroLoc)

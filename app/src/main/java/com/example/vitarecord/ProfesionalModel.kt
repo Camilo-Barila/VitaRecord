@@ -14,6 +14,7 @@ data class ProfesionalModel(
     val matriculaNacional: String,
     val matriculaProvincial: String,
     val horarioAtencion: String,
-    val observaciones: String
+    val observaciones: String,
+    val activo: Boolean = true
 )
 
