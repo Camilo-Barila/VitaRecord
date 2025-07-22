@@ -191,6 +191,8 @@ app.post('/profesionales', async (req, res) => {
     matriculaProvincial, horarioAtencion, observaciones, usuarioId
   } = req.body;
 
+console.log('Datos recibidos del cliente:', req.body);
+
   if (!nombre || !apellido || !especialidad || !provincia || !usuarioId) {
     return res.status(400).json({ mensaje: 'Faltan datos obligatorios' });
   }
@@ -219,8 +221,7 @@ app.get('/profesionales', async (req, res) => {
 
 app.get('/profesionales/:id', async (req, res) => {
   try {
-    const profesional = await ProfesionalModel.findById(req.params.id);
-    if (!profesional) return res.status(404).json({ mensaje: 'No encontrado' });
+    const profesionales = await ProfesionalModel.find({ activo: true });
     res.json(profesional);
   } catch (err) {
     res.status(500).json({ mensaje: 'Error al obtener profesional', error: err });
@@ -239,13 +240,20 @@ app.put('/profesionales/:id', async (req, res) => {
 
 app.delete('/profesionales/:id', async (req, res) => {
   try {
-    const result = await ProfesionalModel.findByIdAndDelete(req.params.id);
+    const result = await ProfesionalModel.findByIdAndUpdate(
+      req.params.id,
+      { activo: false },
+      { new: true }
+    );
+
     if (!result) return res.status(404).json({ mensaje: 'No encontrado' });
-    res.json({ mensaje: 'Eliminado correctamente' });
+
+    res.json({ mensaje: 'Profesional marcado como inactivo' });
   } catch (err) {
-    res.status(500).json({ mensaje: 'Error al eliminar profesional', error: err });
+    res.status(500).json({ mensaje: 'Error al actualizar profesional', error: err });
   }
 });
+
 
 // Tipo turno
 app.get('/api/tipo-turno', async (req, res) => {

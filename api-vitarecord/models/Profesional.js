@@ -13,6 +13,7 @@ const ProfesionalSchema = new mongoose.Schema({
   matriculaProvincial: String,
   horarioAtencion: String,
   observaciones: String,
+  activo: { type: Boolean, default: true },
   usuarioId: { type: mongoose.Schema.Types.ObjectId, ref: 'Usuario' }
 });
 
