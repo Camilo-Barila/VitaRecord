@@ -221,7 +221,10 @@ app.get('/profesionales', async (req, res) => {
 
 app.get('/profesionales/:id', async (req, res) => {
   try {
-    const profesionales = await ProfesionalModel.find({ activo: true });
+    const profesional = await ProfesionalModel.findById(req.params.id);
+    if (!profesional) {
+      return res.status(404).json({ mensaje: 'Profesional no encontrado' });
+    }
     res.json(profesional);
   } catch (err) {
     res.status(500).json({ mensaje: 'Error al obtener profesional', error: err });
@@ -267,4 +270,4 @@ app.get('/api/tipo-turno', async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`🌐 Servidor corriendo en el puerto ${PORT}`);
-});
+});//Muchos comentarios!!!!!!
