@@ -59,6 +59,12 @@ Configuración del backend
 
 	El backend quedará disponible en el puerto configurado.
 
+	IMPORTANTE:
+	Para conectarse a la BBDD: 
+	- Node.js 18+
+	- Acceso a un cluster activo de MongoDB Atlas
+	- Variables de entorno configuradas mediante archivo .env
+
 
 El proyecto se encuentra funcional en entorno de desarrollo. Fue concebido como una base sobre la cual se pueden incorporar mejoras futuras, como autenticación de usuarios, control de roles, validaciones adicionales y manejo avanzado de errores.
 
