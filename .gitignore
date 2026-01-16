@@ -1,4 +1,8 @@
 *.iml
+api-vitarecord/node_modules/
+api-vitarecord/.env
+.env
+
 .gradle
 /local.properties
 /.idea/caches
